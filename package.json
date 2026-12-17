@@ -1,0 +1,17 @@
+{
+  "name": "validation-os",
+  "version": "0.1.0",
+  "description": "An evidence ledger for pre-product-market-fit founders: precedent scouting, assumption mapping, cited evidence and human-owned decisions. Runs on free / open-weight models only.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "test": "node --test test/unit.test.js",
+    "test:e2e": "node --test test/e2e.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

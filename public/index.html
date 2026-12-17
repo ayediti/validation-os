@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Validation OS: an evidence ledger for founders</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f2a44'/><path d='M8 17l5 5 11-12' stroke='%23f5c451' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" data-nav="home">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1f2a44"/><path d="M8 17l5 5 11-12" stroke="#f5c451" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Validation&nbsp;OS</span>
+    </a>
+    <div class="top-title" id="topTitle"></div>
+    <div class="top-right">
+      <span class="chip chip-quiet" id="usageChip" title="Model calls and tokens used by this project"></span>
+      <button class="btn btn-ghost btn-sm" id="activityBtn" aria-expanded="false">Agent activity <span class="dot" id="activityDot" hidden></span></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="steps" id="steps" aria-label="Validation steps"></nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+
+  <aside class="activity" id="activity" aria-label="Agent activity" hidden>
+    <div class="activity-head">
+      <strong>Agent activity</strong>
+      <button class="btn btn-ghost btn-sm" id="activityClose" aria-label="Close">✕</button>
+    </div>
+    <ol class="activity-log" id="activityLog"></ol>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
