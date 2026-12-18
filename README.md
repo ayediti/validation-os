@@ -8,7 +8,7 @@ Validation OS is a team of AI agents that does the desk research behind idea val
 Built for the *AI Agents for Founders Challenge, HETIC 2026*. Runs **only on free-tier / open-weight models**. Zero npm dependencies.
 
 - **Live demo:** https://validation-os-do3d.onrender.com (free hosting: the first load can take ~50 s while it wakes up; open the **Example** project to see a finished run instantly)
-- **Demo video:** _link_
+- **Demo video:** https://youtu.be/D-ePHl7Jg2s
 
 ---
 

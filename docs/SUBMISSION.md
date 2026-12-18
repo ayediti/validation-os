@@ -12,7 +12,7 @@ Has your idea been done, why hasn't it worked in your market yet, and should you
 
 - **Live demo (free test access):** https://validation-os-do3d.onrender.com (the first load can take ~50 s while the free server wakes up). Open the example project ("A subscription that delivers pre-portioned ingredients…") to see a finished run without waiting.
 - **Public repo:** https://github.com/ayediti/validation-os
-- **Demo video (≤ 3 min):** [YouTube / Loom URL]
+- **Demo video (≤ 3 min):** https://youtu.be/D-ePHl7Jg2s
 - **Architecture diagram:** `docs/architecture.png` in the repo (also upload it to the Devpost image gallery)
 
 ## Inspiration
@@ -103,6 +103,6 @@ Record on your local app (http://localhost:3000) with your "hellofresh in india"
 - [ ] Team of 2–4 registered on Devpost (add your teammates)
 - [ ] Groq key rotated (the old one was pasted in a chat), and the new key set only in Render's settings
 - [x] Repo public and live demo link added
-- [ ] Video link added to the README and Devpost
+- [x] Video link added to the README and Devpost
 - [ ] Architecture image uploaded to the Devpost gallery
 - [ ] Submitted with time to spare before the deadline
