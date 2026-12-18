@@ -447,3 +447,4 @@ details.plain > summary { cursor: pointer; font-size: 14px; color: var(--ink-2);
 .ev2-ctx[open] { flex-basis: 100%; }
 .ev2-ctx div { margin-top: 8px; font-size: 13px; color: var(--ink-2); background: var(--surface-2); padding: 10px 12px; border-radius: 8px; white-space: pre-wrap; }
 @media (max-width: 860px) { .ev-head, .sk-grid { grid-template-columns: 1fr; } }
+.example-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--accent-soft); border: 1px solid #cdd6fb; color: var(--ink); border-radius: 10px; padding: 8px 8px 8px 16px; margin-bottom: 16px; font-size: 14px; font-weight: 600; }

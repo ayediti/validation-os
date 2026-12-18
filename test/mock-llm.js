@@ -35,14 +35,15 @@ function respond(system, user) {
       lessons: ['Customer retention is the core challenge.', 'Logistics costs dominate unit economics.'],
     };
   }
-  if (/blunt but fair startup advisor/.test(system)) {
+  if (/candid, neutral startup advisor/.test(system)) {
     return {
       verdict: 'novel_unproven', // deliberately wrong: the guardrail must correct it
-      headline: 'HelloFresh already sells exactly this in France.',
+      headline: 'HelloFresh and Gousto already run this model at scale.',
       explanation: 'Mock explanation.',
       nearest: 'HelloFresh',
       incumbentsInYourMarket: ['HelloFresh'],
       provenElsewhere: [{ name: 'Gousto', country: 'gb', whyItWorked: 'Tech-driven ops', transferRisk: 'French food culture' }],
+      localGap: { answer: 'Busy professionals already order cheap delivery instead.', reasons: [{ label: 'Delivery is easy', detail: 'Food delivery apps cover the same need.', kind: 'cheaper_substitute' }], substitute: 'Food delivery apps', wouldWorkIf: 'Kits become as fast as delivery' },
       openAngles: ['Regional produce'],
       hardQuestions: ['Why would a HelloFresh customer switch?', 'What is your CAC?', 'What is your retention at week 8?'],
     };

@@ -1,11 +1,12 @@
 // Validation OS - zero-dependency Node server.
 // Run: node --env-file=.env server.js   (or: npm start)
 import http from 'node:http';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config } from './src/config.js';
-import { providersStatus } from './src/llm.js';
+import { providersStatus, LLMUnavailable } from './src/llm.js';
 import { bus, newProject, save, load, list, mutate, logger } from './src/store.js';
 import { computeConfidence } from './src/confidence.js';
 import { runPrecedentScout, challengeDifferentiation } from './src/agents/precedents.js';
@@ -54,14 +55,34 @@ function withLedger(p) {
 }
 
 function assertIdle(p) {
+  if (p.example && config.publicDemo) throw new ApiError(403, 'This is a shared example, so it is read-only. Start your own idea to try every step.');
   if (p.job?.status === 'running' && activeJobs.has(p.id)) throw new ApiError(409, `An agent is still running (${p.job.step}). Wait for it to finish.`);
 }
 
 /** Start a background agent job; progress is streamed over SSE. */
+const runCounts = new Map(); // "day|visitor" -> runs
+function chargeRun(req) {
+  if (!config.publicDemo) return;
+  const ip = String(req.headers['x-forwarded-for'] ?? req.socket.remoteAddress ?? '').split(',')[0].trim();
+  const day = new Date().toISOString().slice(0, 10);
+  for (const who of [ip, req.headers['x-visitor']].filter(Boolean)) {
+    const k = `${day}|${who}`;
+    if ((runCounts.get(k) ?? 0) >= config.runsPerVisitorPerDay) {
+      throw new ApiError(429, 'This free demo allows a few AI runs per visitor per day, and you have used them. The example project is still open to explore, or run it yourself from the GitHub repo.');
+    }
+  }
+  for (const who of [ip, req.headers['x-visitor']].filter(Boolean)) { const k = `${day}|${who}`; runCounts.set(k, (runCounts.get(k) ?? 0) + 1); }
+  if (runCounts.size > 20000) runCounts.clear();
+}
+
+const requestCtx = new AsyncLocalStorage(); // current HTTP request, for per-visitor limits
+
 async function startJob(id, step, fn) {
   const p = await load(id);
   if (!p) throw new ApiError(404, 'Project not found');
   assertIdle(p);
+  const req = requestCtx.getStore();
+  if (req) chargeRun(req);
   if (!config.providers.length) throw new ApiError(503, 'No free LLM provider configured. Add GROQ_API_KEY or GEMINI_API_KEY to .env (see .env.example), then restart.');
   p.job = { step, status: 'running', startedAt: new Date().toISOString() };
   await save(p);
@@ -80,7 +101,8 @@ async function startJob(id, step, fn) {
       log('system', `${step} finished in ${(ms / 1000).toFixed(1)}s`);
     } catch (err) {
       console.error(`[job ${step}]`, err);
-      working.job = { step, status: 'error', error: err.message };
+      const quota = err instanceof LLMUnavailable || /rate-limit|429|quota/i.test(err.message);
+      working.job = { step, status: 'error', error: quota ? 'The free AI quota is used up for now. Please try again in a little while, or open the example project.' : err.message };
       log('system', err.message, 'error');
     } finally {
       try {
@@ -112,9 +134,14 @@ route('GET', '/api/health', async () => ({
   appStoreCountries: config.appStoreCountries,
 }));
 
-route('GET', '/api/projects', async () => list());
+route('GET', '/api/projects', async ({ req }) => {
+  const all = await list();
+  if (!config.publicDemo) return all;
+  const me = req.headers['x-visitor'];
+  return all.filter((p) => p.example || (me && p.owner === me));
+});
 
-route('POST', '/api/projects', async ({ body }) => {
+route('POST', '/api/projects', async ({ req, body }) => {
   const pitch = str(body.pitch, 600);
   if (pitch.length < 15) throw new ApiError(400, 'Describe the idea in at least one full sentence.');
   const region = str(body.region, 2).toLowerCase();
@@ -127,6 +154,7 @@ route('POST', '/api/projects', async ({ body }) => {
     region,
     regionName: COUNTRY_NAMES[region],
   });
+  p.owner = str(req.headers['x-visitor'] ?? '', 64) || null;
   await save(p);
   return withLedger(p);
 });
@@ -335,7 +363,7 @@ const server = http.createServer(async (req, res) => {
     const params = Object.fromEntries(r.keys.map((k, i) => [k, decodeURIComponent(m[i + 1])]));
     try {
       const body = ['POST', 'PUT'].includes(req.method) ? await readBody(req) : {};
-      const out = await r.handler({ req, res, params, body, query: url.searchParams });
+      const out = await requestCtx.run(req, () => r.handler({ req, res, params, body, query: url.searchParams }));
       if (out !== undefined) send(res, 200, out);
     } catch (err) {
       const status = err.status ?? 500;
@@ -348,6 +376,25 @@ const server = http.createServer(async (req, res) => {
 });
 
 process.on('unhandledRejection', (err) => console.error('[unhandledRejection]', err));
+
+// Ship-with example projects (examples/*.json): copied into the data folder at boot, so a fresh
+// hosted instance always has something to explore without spending any model quota.
+async function seedExamples() {
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'examples');
+  let files = [];
+  try { files = (await fs.readdir(dir)).filter((f) => f.endsWith('.json')); } catch { return; }
+  for (const f of files) {
+    try {
+      const p = JSON.parse(await fs.readFile(path.join(dir, f), 'utf8'));
+      if (await load(p.id)) continue;
+      p.example = true;
+      p.owner = null;
+      if (p.job?.status === 'running') p.job = null;
+      await save(p);
+    } catch (err) { console.error('[examples] could not load', f, err.message); }
+  }
+}
+await seedExamples();
 
 server.listen(config.port, () => {
   const prov = config.providers.map((p) => `${p.id}:${p.model}`).join(', ') || 'NONE (add a free key to .env)';

@@ -1,74 +1,84 @@
 # Validation OS
 
-**An evidence ledger for founders before product-market fit.**
-Find out if your idea already exists anywhere in the world and how those companies' journeys went. Then test what must be true, with cited evidence for *and against*. The founder makes every decision.
+**Has your idea been done? Why hasn't it worked in your market yet? Should you build it?**
+Validation OS is a team of AI agents that does the desk research behind idea validation, with every claim checked against a source. The founder makes every call.
 
 > AI should not think for founders. It should free them to think better.
 
 Built for the *AI Agents for Founders Challenge, HETIC 2026*. Runs **only on free-tier / open-weight models**. Zero npm dependencies.
 
+- **Live demo:** _link added after deploy_ (includes a read-only example project you can open without waiting)
+- **Demo video:** _link_
+
 ---
 
 ## Why
 
-A founder's first big risk is building something that already exists, or that nobody needs. Validating an idea properly takes **20–40 hours** of desk research: finding competitors in every market, reading their history, digging through forums for real pain, and synthesizing it all. Founders usually do it badly. They search for confirmation, count compliments as validation, and never write down what would prove them wrong.
+A founder's first big risk is building something that already exists, or that nobody in their market needs. Checking properly takes **5–6 hours** of desk research: finding similar companies in every country, reading their history, working out why the model hasn't taken off locally, and digging through forums for real pain. Most founders do it badly: they search for confirmation, count compliments as validation, and never write down what would prove them wrong.
 
 Validation OS automates the research and **structures the judgment**, without making it.
 
 ## What it does (5 steps, 4 human checkpoints)
 
-| # | Step | Agent does | Human decides |
-|---|------|-----------|---------------|
+| # | Step | The agents do | The founder decides |
+|---|------|---------------|---------------------|
 | 1 | **Idea** | n/a | Describes the idea, customer and target market |
-| 2 | **Precedent Scout** | Finds the nearest existing companies **worldwide** (direct rivals, the same model in other countries, failed attempts), verifies each one on Wikipedia, Wikidata and the App Store, scans who is live in 10+ markets, and rebuilds the **dated journey** of the nearest ones (founding, funding, metrics, IPO or shutdown), with every event quoted from a source. Gives a verdict: `already_solved` · `crowded_with_gaps` · `proven_elsewhere` · `novel_unproven`. | ◆ **If the idea is already solved or crowded, the founder must write why they will win.** A skeptical-investor agent rates how easily rivals could copy that edge. The founder must answer before continuing. |
-| 3 | **Assumption map** | Splits the idea into falsifiable assumptions (desirability, viability, feasibility, differentiation) and turns precedent lessons into assumptions (e.g. a competitor's churn crisis becomes "customers stay > 3 months") | ◆ **The founder edits, ranks, selects up to 5, and pre-commits a kill criterion and kill line for each, before seeing any evidence.** Research is refused until this is done. |
-| 4 | **Evidence swarm** | Plans **confirming and disconfirming** searches. Collects from Hacker News, Stack Exchange, the founder's own interviews (plus Reddit and web if keys are given). Extracts verbatim quotes, classifies the signal (behaviour vs. opinion), **verifies every quote in code**, and writes the skeptic's case against each assumption. | ◆ **The founder accepts, rejects or re-reads each item.** Only accepted evidence moves confidence. |
-| 5 | **Decision** | Checks the decision against the founder's own rules and writes the memo and next interview script | ◆ **The founder writes GO / PIVOT / KILL and the reasons first.** The agent never recommends a verdict. |
+| 2 | **Been done?** | Find the closest companies **worldwide**, verify each one on Wikipedia, Wikidata and the App Store, check who really operates in the founder's market, rebuild the dated history of the closest ones, and answer three questions: *Done elsewhere? Done in your market? How much competition?* Then the key one: **what has held this model back in your market so far** (e.g. "a part-time cook costs about the same as a meal-kit subscription"). | ◆ **If rivals already exist, the founder must write why they will win.** An investor-style agent rates how easily that edge could be copied; the founder must reply before continuing. |
+| 3 | **What must be true** | Lists the assumptions the idea depends on, including the local barriers found in step 2, riskiest first, each with a suggested "drop if" rule | ◆ **The founder picks up to 5 and fixes a "drop if" rule and confidence line for each, before seeing any evidence.** Research is refused until this is done. |
+| 4 | **Evidence** | Searches for evidence **for and against** each assumption (Hacker News, Stack Exchange, the founder's own interview notes), extracts verbatim quotes, **checks every quote word for word in code**, and writes "what could prove you wrong" for each assumption | ◆ **The founder counts or discards each quote.** Only counted evidence moves confidence. |
+| 5 | **Decision** | Checks the decision against the founder's own rules, writes the memo and the next interview script | ◆ **The founder chooses GO / PIVOT / STOP and writes the reasons first.** The agent never recommends a choice. |
 
 ## Architecture
+
+![Validation OS architecture](docs/architecture.png)
+
+The same flow in detail:
 
 ```mermaid
 flowchart TD
     U[Founder: idea + market] --> C
 
-    subgraph S1[Precedent Scout]
-      C[Concept agent LLM<br/>candidates worldwide] --> V{Verifier code<br/>Wikipedia · Wikidata · App Store}
-      V -->|verified| J[Journey agent LLM<br/>events from article text only]
+    subgraph S1["Step 2 · Been done?"]
+      C[Concept agent LLM<br/>similar companies worldwide] --> V{Verifier code<br/>Wikipedia · Wikidata · App Store}
+      V -->|verified| J[History agent LLM<br/>events from article text only]
       V -->|not found| UV[labelled 'unverified']
       J --> QV{Quote check code}
       QV -->|quote not in source| D1[dropped + counted]
       M[Market scan code<br/>App Store × 10 countries] --> R
-      QV --> R[Verdict agent LLM]
-      R --> G{Guardrail rules<br/>saturation score}
+      P2[Presence check code<br/>real local traction vs. store listing] --> R
+      QV --> R[Verdict agent LLM<br/>+ why not in your market yet]
+      R --> G{Guardrails code<br/>competition score · presence claims}
     end
 
-    G --> H0[◆ Founder: differentiation]
-    H0 --> CH[Skeptical investor agent] --> H0b[◆ Founder responds]
-    H0b --> MAP[Assumption mapper LLM]
-    MAP --> H1[◆ Founder: select, edit,<br/>pre-commit kill criteria]
+    G --> H0[◆ Founder: how will you win?]
+    H0 --> CH[Investor-style challenge agent] --> H0b[◆ Founder replies]
+    H0b --> MAP[Assumption mapper LLM<br/>uses the local barriers]
+    MAP --> H1[◆ Founder: pick, edit,<br/>set 'drop if' rules first]
 
-    subgraph S3[Evidence swarm]
-      P[Query planner LLM<br/>confirm + disconfirm] --> COL[Collectors code<br/>HN · Stack Exchange · interviews · Reddit* · web*]
+    subgraph S3["Step 4 · Evidence"]
+      P[Query planner LLM<br/>for + against] --> COL[Collectors code<br/>HN · Stack Exchange · interviews · Reddit* · web*]
       COL --> EX[Extractor LLM<br/>verbatim quote, stance, signal]
       EX --> SR{Strength rule code<br/>behaviour = strong, opinion = weak}
       SR --> QV2{Quote check code}
-      QV2 -->|hallucinated| D2[discarded + counted]
-      QV2 --> SK[Skeptic agent LLM]
+      QV2 -->|not in source| D2[discarded + counted]
+      QV2 --> SK[Doubter agent LLM<br/>what could prove you wrong]
     end
 
     H1 --> P
-    SK --> H2[◆ Founder: accept / reject / re-read each item]
-    H2 --> CE[Confidence engine code<br/>prior → log-odds, asymmetric weights]
-    CE --> H3[◆ Founder: GO / PIVOT / KILL + reasons]
-    H3 --> MM{Consistency check code<br/>vs own kill lines, bias signals}
+    SK --> H2[◆ Founder: count / don't count each quote]
+    H2 --> CE[Confidence engine code<br/>start → log-odds, asymmetric weights]
+    CE --> H3[◆ Founder: GO / PIVOT / STOP + reasons]
+    H3 --> MM{Consistency check code<br/>vs own rules, bias signals}
     MM --> MEMO[Memo + interview script LLM<br/>forbidden to recommend]
 ```
 
 `*` optional, needs a free key. All LLM calls go through one client with a **provider fallback chain** (Groq gpt-oss-120b → Groq Qwen → Gemini → OpenRouter `:free` → local Ollama; quotas are per model, so a rate limit routes the call to the next model), JSON repair, a response cache, and token accounting.
 
-**Design principle: the LLM proposes, code verifies, the human decides.** Everything that shapes a decision (verification, signal strength, confidence, saturation score, consistency check) is deterministic code that anyone can read in [`src/confidence.js`](src/confidence.js) and [`src/util.js`](src/util.js).
+**Design principle: the LLM proposes, code verifies, the human decides.** Everything that shapes a decision (verification, presence in a market, signal strength, confidence, competition score, consistency check) is deterministic code that anyone can read in [`src/confidence.js`](src/confidence.js), [`src/util.js`](src/util.js) and [`src/agents/precedents.js`](src/agents/precedents.js).
 
-## Quick start (free, ~3 minutes)
+## Run it
+
+### Locally (free, ~3 minutes)
 
 Requirements: **Node.js 22+**. No `npm install` needed (zero dependencies).
 
@@ -82,12 +92,17 @@ npm start
 # open http://localhost:3000
 ```
 
-Click one of the example ideas to see a full run.
+### Hosted (free, Render)
+
+1. On [render.com](https://render.com): **New → Blueprint**, pick this repo ([`render.yaml`](render.yaml) is already set up).
+2. Paste your free `GROQ_API_KEY` (and optionally `GEMINI_API_KEY`) when asked. Keys live only in Render's settings, never in the repo.
+
+The hosted version runs in **public demo mode** (`PUBLIC_DEMO=1`): each browser only sees its own projects, the shipped example is read-only, and AI runs are capped per visitor per day so one person can't use up the shared free quota. The free plan sleeps when idle, so the first visit can take ~50 seconds, and projects are cleared when the server restarts.
 
 ### Tests
 
 ```bash
-npm test          # unit tests: quote verifier, JSON repair, confidence engine, consistency checks
+npm test          # unit tests: quote verifier, JSON repair, confidence engine, presence rules, consistency checks
 npm run test:e2e  # full pipeline against the REAL public sources, with a mock LLM that deliberately
                   # hallucinates quotes, events and a wrong verdict, to prove the guardrails catch them
 ```
@@ -104,58 +119,61 @@ npm run test:e2e  # full pipeline against the REAL public sources, with a mock L
 | Wikipedia, Wikidata, Apple iTunes Search, HN Algolia, Stack Exchange APIs | Public | Data sources (no AI) | Free, keyless |
 | Reddit API, Tavily | Optional | Extra evidence sources | Free tiers |
 
-**Measured usage per full run** (real run, 3 assumptions tested): **~35–45 LLM calls, ~50–65k tokens, about 4–5 minutes**, mostly spent on evidence extraction and on waiting out free-tier per-minute limits. Groq's free tier gives each model about 8k tokens/minute and about 100 requests/day, so one key supports about 2–3 full runs a day. Adding a free Gemini key as a fallback raises that. Every run shows the exact numbers in the header, broken down by agent and provider. Identical re-runs come from the cache at 0 tokens.
+**Measured usage per full run** (real runs, 3–4 assumptions tested): **~35–45 LLM calls, ~50–70k tokens, about 4–5 minutes**, mostly spent on evidence extraction and on waiting out free-tier per-minute limits. Groq's free tier gives each model about 8k tokens/minute and about 100 requests/day, so one key supports a few full runs a day; a free Gemini key as fallback raises that. Every project shows its exact numbers in the header. Identical re-runs come from the cache at 0 tokens.
 
 **AI-assisted building:** the code was written with the help of Claude Code (Anthropic). That's only a development tool: the agent's **runtime** uses only the free models listed above.
 
 ## Time-Saved Report
 
-| Task | By hand | With Validation OS |
+| Task | By hand (estimate) | With Validation OS |
 |---|---|---|
-| Find and research ~10 precedents worldwide (what they do, founding, funding, outcome) | ~10 min each → **~100 min** | ~1–2 min agent run |
+| Find and research ~10 similar companies worldwide (what they do, founding, funding, outcome) | ~10 min each → **~100 min** | ~1–2 min agent run |
 | Check who is live in 10 markets | ~4 min each → **~40 min** | included |
-| Find, read and annotate ~25 forum threads per assumption × 4 | ~1.5 min per doc → **~150 min** | ~2–4 min agent run |
+| Find, read and annotate ~25 forum threads per assumption × 4 | ~1.5 min per document → **~150 min** | ~2–4 min agent run |
 | Synthesis into a memo and interview script | **~60 min** | ~30 s |
 | **Total** | **≈ 5.8 hours** | **≈ 5 min of agent time + 20–30 min of founder review** |
 
-The founder's review time is **not** counted as saved: that's the part that should stay human. The app calculates this estimate for each project from its real counts (precedents, markets, documents) on the Decision page. *Method: per-item baselines are estimates. TODO before submission: time the manual process on 2 sample ideas and replace these numbers with the measurements.*
+The founder's review time is **not** counted as saved: that's the part that should stay human. The per-item baselines are our estimates of careful manual research, not lab measurements. The app recomputes this estimate for each project from its real counts (companies, markets, documents read) on the Decision page.
 
 ## Human Judgment by design
 
-- **The agent never decides.** It's forbidden to recommend go/pivot/kill. The founder writes the decision and the reasons first.
-- **Pre-registration.** Kill criteria and kill lines are required *before* the evidence is seen, so the founder can't move the goalposts later.
-- **Forced confrontation with reality.** If the idea already exists, the founder can't continue without writing a differentiation and answering a skeptic's challenge.
-- **Direct vs. proxy evidence.** Evidence about exactly your claim is marked "direct". Indirect evidence (same customer, same behaviour, existing alternatives) is marked "proxy" and counts 60%.
-- **Anti-confirmation-bias mechanics:** disconfirming searches run on purpose; counter-evidence is shown first; it weighs more than supporting evidence (−1.2 vs +0.9 log-odds); opinions and compliments are always "weak"; repeats have diminishing returns.
-- **Your own bias, flagged.** The consistency check points out when a decision contradicts the founder's own kill line, when evidence was never reviewed, when only supporting evidence was accepted, when all evidence comes from one source, or when the founder rejected far more counter-evidence than supporting evidence.
-- **Transparent confidence.** A simple, documented formula, with the founder's prior visible on the gauge, plus a "what if you accepted everything pending" marker.
+- **The agent never decides.** It's forbidden to recommend GO / PIVOT / STOP. The founder writes the decision and the reasons first.
+- **Rules before evidence.** "Drop if" rules and confidence lines are required *before* the evidence is seen, so the founder can't move the goalposts later.
+- **Forced confrontation with reality.** If the idea already exists, the founder can't continue without writing how they'll win and answering an investor-style challenge.
+- **The local question, made explicit.** "Done elsewhere" isn't treated as proof. The app asks what has held the model back in the founder's market, and those barriers become assumptions the founder tests.
+- **Anti-confirmation-bias mechanics:** searches *against* the idea run on purpose; counter-evidence is shown first and weighs more (−1.2 vs +0.9 log-odds); opinions and compliments always count as weak; indirect evidence counts 60%; repeats have diminishing returns.
+- **Your own bias, flagged.** The consistency check points out when a decision contradicts the founder's own line, when evidence was never reviewed, when only supporting evidence was counted, when all evidence comes from one source, or when far more counter-evidence than supporting evidence was discarded.
+- **Transparent confidence.** A simple, documented formula, with the founder's starting point visible on the gauge.
 
 ## Responsible AI
 
-- **Data used:** only public data (Wikipedia, Wikidata, App Store metadata, public Hacker News and Stack Exchange posts) and the interview text the founder pastes. No scraping of sites that block bots, and an honest User-Agent on every request.
-- **Privacy:** projects are stored as local JSON files in `data/`. Interview transcripts are sent only to the LLM provider the founder configured. With Ollama, nothing leaves the machine. Anonymize transcripts before pasting them into a cloud provider. No API key is ever stored in the repo.
-- **Hallucination control:** every quote and timeline event is checked against its source document by code, and failures are discarded and counted in the UI. Companies that can't be verified are labelled "unverified (model memory)". A rule-based guardrail can override the model's verdict.
+- **Data used:** only public data (Wikipedia, Wikidata, App Store metadata, public Hacker News and Stack Exchange posts) and the interview notes the founder pastes. Official APIs only, with an honest User-Agent on every request.
+- **Privacy:** projects are stored as JSON files on the server. In the hosted demo each browser only lists its own projects. Interview notes are sent only to the configured LLM provider; with Ollama nothing leaves the machine. Anonymize transcripts before pasting them. No API key is ever stored in the repo.
+- **Hallucination control:** every quote and history event is checked against its source by code; failures are discarded and counted in the UI. Companies that can't be verified are labelled "unverified". Presence in a market is decided by code (headquarters or real local app traction), never by the model; an app merely listed in a store doesn't count, and verdict text claiming otherwise is sent back to the model for correction. The model is told not to invent prices or statistics in the "why not here" analysis, and that section is labelled as the AI's reading, not fact.
+- **Tone:** the agents are instructed to stay neutral and describe barriers as conditions that can change, not as reasons an idea is bad.
 - **Known limitations and bias:**
-  - Hacker News and Stack Exchange skew toward tech-savvy, English-speaking, Western users. The skeptic agent states this source bias for each assumption, and the app pushes founders toward interviews.
-  - Wikipedia covers famous companies better than small or non-Western ones, so precedents from emerging markets may show up as "unverified".
-  - App Store keyword search can include unrelated apps, and rating counts are only a rough traction proxy.
-  - Free-tier rate limits can slow runs. The app waits or switches provider automatically.
+  - Hacker News and Stack Exchange skew toward tech-savvy, English-speaking, Western users. The doubter agent states this bias for each assumption, and the app pushes founders toward interviews.
+  - Wikipedia covers famous companies better than small or non-Western ones, so players from emerging markets may show up as "unverified".
+  - App Store keyword search is fuzzy, and rating counts are only a rough traction signal.
+  - Free-tier rate limits can slow runs; the app switches model automatically and says so in plain words when the daily quota is used up.
   - The confidence formula is a structured heuristic, not a statistical probability.
 - **Failure cases:** if every LLM provider is down, the step fails with a clear message and nothing is half-written. If a source fails, it's skipped and logged. If no evidence is found, the app says so explicitly, because silence is information too.
 
 ## Project structure
 
 ```
-server.js                 HTTP API + job runner + SSE live progress (no framework)
+server.js                 HTTP API + job runner + live progress (SSE) + public demo limits (no framework)
 src/llm.js                provider fallback chain, JSON repair, cache, token accounting
 src/confidence.js         deterministic confidence + consistency checks
-src/agents/precedents.js  Precedent Scout (concept, verify, market scan, journey, verdict, challenge)
-src/agents/assumptions.js assumption mapper
-src/agents/research.js    query planner, collectors, extractor, verifier, skeptic
-src/agents/decision.js    consistency check, memo, Markdown export
+src/agents/precedents.js  step 2: concept, verification, market scan, history, verdict, local barriers, challenge
+src/agents/assumptions.js step 3: assumption mapper
+src/agents/research.js    step 4: query planner, collectors, extractor, quote verifier, doubter
+src/agents/decision.js    step 5: consistency check, memo, Markdown export
 src/sources/*             Wikipedia/Wikidata, App Store, HN, Stack Exchange, Reddit, Tavily
 public/                   single-page UI (vanilla JS)
+examples/                 example project shipped with the app (read-only in the hosted demo)
 test/                     unit + e2e (mock LLM that tries to hallucinate)
+render.yaml               one-click free hosting on Render
 ```
 
 License: MIT

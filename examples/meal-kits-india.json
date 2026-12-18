@@ -1,0 +1,2421 @@
+{
+ "id": "p_11260508ce",
+ "createdAt": "2026-12-17T11:01:23.699Z",
+ "updatedAt": "2026-12-17T11:08:46.158Z",
+ "idea": {
+  "pitch": "A subscription that delivers pre-portioned ingredients and recipes so busy young professionals can cook dinner at home in 20 minutes.",
+  "customer": "Busy urban professionals aged 25-40",
+  "problem": "No time to plan meals and shop; ordering takeaway is expensive and unhealthy",
+  "businessModel": "Weekly subscription, ~€8 per meal",
+  "region": "in",
+  "regionName": "India"
+ },
+ "stage": "precedents",
+ "job": {
+  "step": "precedents",
+  "status": "done",
+  "finishedAt": "2026-12-17T11:08:46.155Z",
+  "ms": 3738
+ },
+ "precedents": {
+  "runAt": "2026-12-17T11:08:46.155Z",
+  "concept": "A weekly subscription that delivers pre‑portioned ingredients and recipes for quick home cooking.",
+  "category": "meal kit subscription",
+  "appStoreTerms": [
+   "pre‑portioned meal kit",
+   "recipe subscription",
+   "home cooking kit"
+  ],
+  "verdict": "proven_elsewhere",
+  "verdictCorrected": null,
+  "headline": "HelloFresh and Blue Apron dominate abroad, India lacks verified meal‑kit players",
+  "explanation": "Meal‑kit models succeed in US/EU but no verified operator runs at scale in India. Local habits and cost dynamics differ.",
+  "nearest": "HelloFresh",
+  "nearestDocumented": null,
+  "incumbentsInYourMarket": [],
+  "reportedInYourMarket": [
+   "FreshMenu",
+   "Chef's Basket"
+  ],
+  "listedOnlyInYourMarket": [
+   {
+    "name": "HelloFresh",
+    "ratings": 54,
+    "homeRatings": 60428
+   },
+   {
+    "name": "Plated",
+    "ratings": 1,
+    "homeRatings": null
+   },
+   {
+    "name": "HomeChef",
+    "ratings": 2,
+    "homeRatings": 6
+   }
+  ],
+  "provenElsewhere": [
+   {
+    "name": "HelloFresh",
+    "country": "DE",
+    "whyItWorked": "Scale, strong brand, localized recipes, and efficient supply chain enabled rapid expansion across Europe and the US",
+    "transferRisk": "Indian price sensitivity, fragmented logistics, and preference for home‑cooked staples may limit adoption"
+   },
+   {
+    "name": "Blue Apron",
+    "country": "US",
+    "whyItWorked": "First‑mover advantage, curated recipes, and subscription flexibility built a loyal customer base",
+    "transferRisk": "Higher per‑meal cost and reliance on premium ingredients may not resonate with cost‑conscious Indian professionals"
+   }
+  ],
+  "openAngles": [
+   "Target ultra‑busy 20‑minute meals for dual‑income households",
+   "Price point around €8 (~₹700) – need to test affordability in Indian rupees",
+   "Leverage regional Indian cuisines rather than Western recipes",
+   "Partner with local micro‑fulfilment hubs to reduce delivery costs"
+  ],
+  "hardQuestions": [
+   "Can you source fresh, high‑quality ingredients at a price that supports a ~₹700 per‑meal subscription?",
+   "How will you build a reliable last‑mile delivery network in congested Indian metros?",
+   "What localized recipe strategy will convince Indian cooks to switch from traditional grocery shopping to pre‑portioned kits?"
+  ],
+  "signals": {
+   "score": 20,
+   "directInTarget": [],
+   "bigAppsInTarget": [],
+   "provenElsewhere": [
+    "Blue Apron (United States)",
+    "HelloFresh (Germany)",
+    "Gousto (United Kingdom)",
+    "Plated (United States)",
+    "HomeChef (United States)"
+   ]
+  },
+  "items": [
+   {
+    "name": "Blue Apron",
+    "country": "us",
+    "relation": "adjacent",
+    "similarity": 5,
+    "why": "US‑based meal‑kit service delivering pre‑portioned ingredients and recipes to consumers",
+    "operatesInTargetMarket": false,
+    "verified": true,
+    "verifiedBy": [
+     "wikipedia",
+     "wikidata",
+     "appstore"
+    ],
+    "wiki": {
+     "title": "Blue Apron",
+     "url": "https://en.wikipedia.org/wiki/Blue_Apron",
+     "description": "Meal delivery service",
+     "extract": "Blue Apron Holdings, Inc. is an American ingredient-and-recipe meal kit company headquartered in New York City, operating its services exclusively in the United States. It offers weekly boxes containing ingredients, which also includes suggested recipes that are cooked by hand by the customer using the pre-ordered ingredients."
+    },
+    "facts": {
+     "qid": "Q26913624",
+     "url": "https://www.wikidata.org/wiki/Q26913624",
+     "inception": [
+      "2012-08"
+     ],
+     "country": [
+      "United States"
+     ],
+     "headquarters": [
+      "New York City",
+      "New York"
+     ],
+     "ownedBy": [
+      "Wonder Group Inc."
+     ],
+     "parent": [
+      "Wonder Group Inc."
+     ],
+     "stockExchange": [
+      "New York Stock Exchange"
+     ],
+     "website": [
+      "https://www.blueapron.com/"
+     ],
+     "industry": [
+      "online food ordering",
+      "food delivery"
+     ]
+    },
+    "targetApp": null,
+    "targetPresence": {
+     "status": "none"
+    },
+    "firstApp": {
+     "appId": 976642810,
+     "name": "Blue Apron: Meal Kit Delivery",
+     "seller": "Blue Apron Inc.",
+     "country": "us",
+     "ratings": 41629,
+     "rating": 4.7,
+     "firstRelease": "2015-07-15",
+     "lastUpdate": "2026-12-14",
+     "genre": "Food & Drink",
+     "price": "Free",
+     "url": "https://apps.apple.com/us/app/blue-apron-meal-kit-delivery/id976642810",
+     "description": "Meet the new Blue Apron. Over the years, we’ve shipped more than 530 million meal kits. Now, we’re making Blue Apron more convenient than ever. Key features: - No subscription needed: Order what you want without committing to weekly deliveries. - Faster, easier meals: Save more time with new pre-made and minimal-prep meals. - Same dedication to quality: From chef-designed recipes to the freshest …"
+    },
+    "journey": {
+     "narrative": [
+      {
+       "date": "2012-08",
+       "event": "Founders sent first 30 boxes from a commercial kitchen",
+       "kind": "founding",
+       "quote": "Matt Salzberg, Ilia Papas and Matt Wadiak first began sending customers boxes containing the ingredients to cook recipes in August 2012, packing and shipping the first 30 orders themselves from a commercial kitchen in Long Island City.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2014-05",
+       "event": "Announced Richmond, CA fulfillment center",
+       "kind": "expansion",
+       "quote": "In May 2014, the company announced that it would be launching a fulfillment center in Richmond, California.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2014-11",
+       "event": "Launched Blue Apron Market store",
+       "kind": "launch",
+       "quote": "In November 2014, Blue Apron launched Blue Apron Market, a store featuring kitchen tools and cookware.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2014-12",
+       "event": "Opened Jersey City fulfillment center",
+       "kind": "expansion",
+       "quote": "In December 2014, the company opened another fulfillment center in Jersey City, New Jersey.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2015-06",
+       "event": "Third fulfillment center in Arlington, TX; began nationwide shipping",
+       "kind": "expansion",
+       "quote": "After the opening of its third fulfillment center in Arlington, Texas in June 2015, the company began shipping to the contiguous United States.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2015-09",
+       "event": "Launched Blue Apron Wine delivery service",
+       "kind": "launch",
+       "quote": "In September 2015, Blue Apron launched Blue Apron Wine, a direct-to-consumer wine delivery service that sends customers six 500 ml bottles per month.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2016-10",
+       "event": "BuzzFeed reported safety violations at Richmond center",
+       "kind": "crisis",
+       "quote": "In October 2016, BuzzFeed reported a history of safety and health violations at the company's Richmond, California distribution center.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2017-06-29",
+       "event": "Initial public offering of 30 million shares at $10 each",
+       "kind": "ipo",
+       "quote": "On June 29, 2017, Blue Apron had its initial public offering of 30 million shares of class A common stock (ticker APRN) priced at $10 per share; it is the first U.S. meal-kit company to go public.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2017-11-30",
+       "event": "Brad Dickerson replaced Salzberg as CEO",
+       "kind": "other",
+       "quote": "On November 30, 2017, Blue Apron announced that Brad Dickerson would be replacing Salzberg as CEO; Salzberg will remain chairman.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2023-09",
+       "event": "Wonder agreed to acquire Blue Apron for $103 million",
+       "kind": "acquisition",
+       "quote": "In September 2023, food delivery startup Wonder agreed to acquire the company for $103 million, which was finalized couple of months later.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+       },
+       "verified": true,
+       "match": "exact"
+      }
+     ],
+     "dropped": 0,
+     "outcome": "acquired",
+     "outcomeQuote": "Since November 2023, Blue Apron operates as a subsidiary of food delivery startup Wonder.",
+     "whatItTook": "The founders packed and shipped the first 30 orders themselves from a commercial kitchen.",
+     "lessons": [
+      "Start small and handle fulfillment yourself to validate demand.",
+      "Rapid scaling requires dedicated fulfillment centers; logistics become a critical bottleneck.",
+      "Diversifying product lines (e.g., wine, retail) can broaden revenue but adds operational complexity."
+     ]
+    },
+    "timeline": [
+     {
+      "date": "2012-08",
+      "event": "Founded in New York City",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q26913624"
+      },
+      "verified": true,
+      "kind": "founding"
+     },
+     {
+      "date": "2014-05",
+      "event": "Announced Richmond, CA fulfillment center",
+      "kind": "expansion",
+      "quote": "In May 2014, the company announced that it would be launching a fulfillment center in Richmond, California.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2014-11",
+      "event": "Launched Blue Apron Market store",
+      "kind": "launch",
+      "quote": "In November 2014, Blue Apron launched Blue Apron Market, a store featuring kitchen tools and cookware.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2014-12",
+      "event": "Opened Jersey City fulfillment center",
+      "kind": "expansion",
+      "quote": "In December 2014, the company opened another fulfillment center in Jersey City, New Jersey.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2015-06",
+      "event": "Third fulfillment center in Arlington, TX; began nationwide shipping",
+      "kind": "expansion",
+      "quote": "After the opening of its third fulfillment center in Arlington, Texas in June 2015, the company began shipping to the contiguous United States.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2015-07-15",
+      "event": "First iOS app release (\"Blue Apron: Meal Kit Delivery\", United States); 41,629 ratings today",
+      "source": {
+       "type": "appstore",
+       "url": "https://apps.apple.com/us/app/blue-apron-meal-kit-delivery/id976642810"
+      },
+      "verified": true,
+      "kind": "product"
+     },
+     {
+      "date": "2015-09",
+      "event": "Launched Blue Apron Wine delivery service",
+      "kind": "launch",
+      "quote": "In September 2015, Blue Apron launched Blue Apron Wine, a direct-to-consumer wine delivery service that sends customers six 500 ml bottles per month.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2016-10",
+      "event": "BuzzFeed reported safety violations at Richmond center",
+      "kind": "crisis",
+      "quote": "In October 2016, BuzzFeed reported a history of safety and health violations at the company's Richmond, California distribution center.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2017-06-29",
+      "event": "Initial public offering of 30 million shares at $10 each",
+      "kind": "ipo",
+      "quote": "On June 29, 2017, Blue Apron had its initial public offering of 30 million shares of class A common stock (ticker APRN) priced at $10 per share; it is the first U.S. meal-kit company to go public.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2017-11-30",
+      "event": "Brad Dickerson replaced Salzberg as CEO",
+      "kind": "other",
+      "quote": "On November 30, 2017, Blue Apron announced that Brad Dickerson would be replacing Salzberg as CEO; Salzberg will remain chairman.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2023-09",
+      "event": "Wonder agreed to acquire Blue Apron for $103 million",
+      "kind": "acquisition",
+      "quote": "In September 2023, food delivery startup Wonder agreed to acquire the company for $103 million, which was finalized couple of months later.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Blue_Apron"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": null,
+      "event": "Listed on New York Stock Exchange",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q26913624"
+      },
+      "verified": true,
+      "kind": "outcome"
+     },
+     {
+      "date": null,
+      "event": "Owned by / part of Wonder Group Inc., Wonder Group Inc.",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q26913624"
+      },
+      "verified": true,
+      "kind": "outcome"
+     }
+    ]
+   },
+   {
+    "name": "HelloFresh",
+    "country": "de",
+    "relation": "adjacent",
+    "similarity": 5,
+    "why": "German meal‑kit provider operating in many markets with the same consumer‑facing subscription model",
+    "operatesInTargetMarket": false,
+    "verified": true,
+    "verifiedBy": [
+     "wikipedia",
+     "wikidata",
+     "appstore"
+    ],
+    "wiki": {
+     "title": "HelloFresh",
+     "url": "https://en.wikipedia.org/wiki/HelloFresh",
+     "description": "German meal kit provider",
+     "extract": "HelloFresh SE is a German multinational meal-kit company based in Berlin. Founded in 2011, it is one of the largest meal-kit providers in the world, operating in Australia, Canada, New Zealand, the United States, and Western Europe. Aside from its flagship brand, the company also owns and operates subsidiary brands such as Green Chef, EveryPlate and Factor."
+    },
+    "facts": {
+     "qid": "Q23014836",
+     "url": "https://www.wikidata.org/wiki/Q23014836",
+     "inception": [
+      "2011"
+     ],
+     "country": [
+      "Germany"
+     ],
+     "headquarters": [
+      "Berlin"
+     ],
+     "employees": [
+      "2,053 (2017)",
+      "1,331 (2016)",
+      "525 (2015)",
+      "118 (2014)"
+     ],
+     "revenue": [
+      "€597M (2016)",
+      "€905M (2017)",
+      "€305M (2015)",
+      "€67M (2014)"
+     ],
+     "stockExchange": [
+      "Frankfurt Stock Exchange"
+     ],
+     "website": [
+      "https://www.hellofresh.com",
+      "https://www.hellofresh.de/",
+      "https://www.hellofresh.at/",
+      "https://www.hellofresh.ch/"
+     ],
+     "industry": [
+      "food retail sector",
+      "food delivery",
+      "meal kit"
+     ]
+    },
+    "targetApp": null,
+    "targetPresence": {
+     "status": "listed_only",
+     "ratings": 54,
+     "homeRatings": 60428
+    },
+    "firstApp": null,
+    "journey": {
+     "narrative": [
+      {
+       "date": "2011-11",
+       "event": "Founded in Berlin by three founders",
+       "kind": "founding",
+       "quote": "HelloFresh was founded in November 2011 by Dominik Richter, Thomas Griesel, and Jessica Nilsson in Berlin.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/HelloFresh"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2012",
+       "event": "Raised initial $10 million from Rocket Internet",
+       "kind": "funding",
+       "quote": "They were initially funded by Rocket Internet, a German startup studio company.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/HelloFresh"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2014",
+       "event": "Secured $50 million funding round",
+       "kind": "funding",
+       "quote": "They raised $50 million in a 2014 funding round, after having raised $10 million in 2012, and $7 million in 2013.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/HelloFresh"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2015-09",
+       "event": "Valued €2.6 billion after €75 million raise, becoming unicorn",
+       "kind": "funding",
+       "quote": "In September of that year, it was valued at €2.6 billion in a funding round where it raised €75 million, making it a unicorn company.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/HelloFresh"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2017-11-02",
+       "event": "Completed IPO on Frankfurt Stock Exchange",
+       "kind": "ipo",
+       "quote": "On 2 November, the company completed its IPO, valuing it at €1.7 billion.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/HelloFresh"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2018-03",
+       "event": "Acquired US organic meal‑kit brand Green Chef",
+       "kind": "acquisition",
+       "quote": "In March 2018, HelloFresh acquired Green Chef, a US organic meal-kit company.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/HelloFresh"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2020",
+       "event": "Bought ready‑made meal company Factor75 for up to $277 million",
+       "kind": "acquisition",
+       "quote": "In 2020, HelloFresh acquired ready-made meal company Factor75, LLC (doing business as Factor, Factor_, or Factor75) for up to $277 million.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/HelloFresh"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2022-04",
+       "event": "Launched service in Japan, its first Asian market",
+       "kind": "launch",
+       "quote": "In April 2022 HelloFresh launched in Japan, the first Asian market for the meal box provider.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/HelloFresh"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2022-12-20",
+       "event": "Withdrew from Japan and filed for bankruptcy in Tokyo",
+       "kind": "crisis",
+       "quote": "Just 8 months later on 20 December 2022, HelloFresh announced their withdrawal from Japan with the CEO Thomas Griesel admitting failure... On 27 September 2023, HelloFresh filed for bankruptcy in the Tokyo District Court with total debt of 3 billion yen.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/HelloFresh"
+       },
+       "verified": true,
+       "match": "trigram"
+      },
+      {
+       "date": "2024-03",
+       "event": "Stock fell 46% after earnings warning; closed two distribution centers",
+       "kind": "crisis",
+       "quote": "In March 2024, the company's stock dropped 46% in one day after the HelloFresh announced it expected lower earnings in 2024. HelloFresh then closed two distribution centers; in Nuneaton, Warwickshire in the UK and Newnan, Georgia in the US.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/HelloFresh"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2026",
+       "event": "Ceased operations in Italy and Spain",
+       "kind": "shutdown",
+       "quote": "In early 2026, HelloFresh ceased its operations in Italy and Spain.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/HelloFresh"
+       },
+       "verified": true,
+       "match": "exact"
+      }
+     ],
+     "dropped": 0,
+     "outcome": "public",
+     "outcomeQuote": "HelloFresh has been listed on the Frankfurt Stock Exchange since its IPO in November 2017.",
+     "whatItTook": "Significant venture funding, multiple acquisitions, and a public listing were required to scale globally.",
+     "lessons": [
+      "Early strong backing (e.g., Rocket Internet) can accelerate market entry but does not guarantee profitability.",
+      "Rapid international expansion carries risk; the Japan launch and later withdrawal illustrate the need for careful market validation.",
+      "Diversifying through acquisitions (Green Chef, Factor75) can broaden product offerings, yet integration challenges may affect financial stability."
+     ]
+    },
+    "timeline": [
+     {
+      "date": "2011",
+      "event": "Founded in Berlin",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q23014836"
+      },
+      "verified": true,
+      "kind": "founding"
+     },
+     {
+      "date": "2012",
+      "event": "Raised initial $10 million from Rocket Internet",
+      "kind": "funding",
+      "quote": "They were initially funded by Rocket Internet, a German startup studio company.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/HelloFresh"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2014",
+      "event": "Revenue €67M · 118 employees",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q23014836"
+      },
+      "verified": true,
+      "kind": "metric"
+     },
+     {
+      "date": "2014",
+      "event": "Secured $50 million funding round",
+      "kind": "funding",
+      "quote": "They raised $50 million in a 2014 funding round, after having raised $10 million in 2012, and $7 million in 2013.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/HelloFresh"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2015-09",
+      "event": "Valued €2.6 billion after €75 million raise, becoming unicorn",
+      "kind": "funding",
+      "quote": "In September of that year, it was valued at €2.6 billion in a funding round where it raised €75 million, making it a unicorn company.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/HelloFresh"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2015",
+      "event": "Revenue €305M · 525 employees",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q23014836"
+      },
+      "verified": true,
+      "kind": "metric"
+     },
+     {
+      "date": "2016",
+      "event": "Revenue €597M · 1,331 employees",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q23014836"
+      },
+      "verified": true,
+      "kind": "metric"
+     },
+     {
+      "date": "2017-11-02",
+      "event": "Completed IPO on Frankfurt Stock Exchange",
+      "kind": "ipo",
+      "quote": "On 2 November, the company completed its IPO, valuing it at €1.7 billion.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/HelloFresh"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2017",
+      "event": "Revenue €905M · 2,053 employees",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q23014836"
+      },
+      "verified": true,
+      "kind": "metric"
+     },
+     {
+      "date": "2018-03",
+      "event": "Acquired US organic meal‑kit brand Green Chef",
+      "kind": "acquisition",
+      "quote": "In March 2018, HelloFresh acquired Green Chef, a US organic meal-kit company.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/HelloFresh"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2020",
+      "event": "Bought ready‑made meal company Factor75 for up to $277 million",
+      "kind": "acquisition",
+      "quote": "In 2020, HelloFresh acquired ready-made meal company Factor75, LLC (doing business as Factor, Factor_, or Factor75) for up to $277 million.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/HelloFresh"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2022-04",
+      "event": "Launched service in Japan, its first Asian market",
+      "kind": "launch",
+      "quote": "In April 2022 HelloFresh launched in Japan, the first Asian market for the meal box provider.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/HelloFresh"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2022-12-20",
+      "event": "Withdrew from Japan and filed for bankruptcy in Tokyo",
+      "kind": "crisis",
+      "quote": "Just 8 months later on 20 December 2022, HelloFresh announced their withdrawal from Japan with the CEO Thomas Griesel admitting failure... On 27 September 2023, HelloFresh filed for bankruptcy in the Tokyo District Court with total debt of 3 billion yen.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/HelloFresh"
+      },
+      "verified": true,
+      "match": "trigram"
+     },
+     {
+      "date": "2024-03",
+      "event": "Stock fell 46% after earnings warning; closed two distribution centers",
+      "kind": "crisis",
+      "quote": "In March 2024, the company's stock dropped 46% in one day after the HelloFresh announced it expected lower earnings in 2024. HelloFresh then closed two distribution centers; in Nuneaton, Warwickshire in the UK and Newnan, Georgia in the US.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/HelloFresh"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2026",
+      "event": "Ceased operations in Italy and Spain",
+      "kind": "shutdown",
+      "quote": "In early 2026, HelloFresh ceased its operations in Italy and Spain.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/HelloFresh"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": null,
+      "event": "Listed on Frankfurt Stock Exchange",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q23014836"
+      },
+      "verified": true,
+      "kind": "outcome"
+     }
+    ]
+   },
+   {
+    "name": "Gousto",
+    "country": "gb",
+    "relation": "same_model_other_market",
+    "similarity": 5,
+    "why": "UK meal‑kit service delivering weekly boxes of pre‑portioned ingredients and recipes",
+    "operatesInTargetMarket": false,
+    "verified": true,
+    "verifiedBy": [
+     "wikipedia",
+     "wikidata",
+     "appstore"
+    ],
+    "wiki": {
+     "title": "Gousto",
+     "url": "https://en.wikipedia.org/wiki/Gousto",
+     "description": "British meal kit retailer",
+     "extract": "Gousto, a trading name of SCA Investments Limited, is a British meal kit retailer, headquartered in Shepherd's Bush, London, founded by Timo Boldt and James Carter. Gousto supplies subscribers with recipe kit boxes which include ready-measured, fresh ingredients and easily followed recipes."
+    },
+    "facts": {
+     "qid": "Q5588477",
+     "url": "https://www.wikidata.org/wiki/Q5588477",
+     "inception": [
+      "2012-04-12"
+     ],
+     "country": [
+      "United Kingdom"
+     ],
+     "headquarters": [
+      "Shepherd's Bush"
+     ],
+     "website": [
+      "https://www.gousto.co.uk/"
+     ],
+     "industry": [
+      "meal kit"
+     ]
+    },
+    "targetApp": null,
+    "targetPresence": {
+     "status": "none"
+    },
+    "firstApp": {
+     "appId": 992607465,
+     "name": "Gousto",
+     "seller": "SCA Investments Limited",
+     "country": "gb",
+     "ratings": 180067,
+     "rating": 4.8,
+     "firstRelease": "2015-07-23",
+     "lastUpdate": "2026-12-16",
+     "genre": "Food & Drink",
+     "price": "Free",
+     "url": "https://apps.apple.com/gb/app/gousto/id992607465",
+     "description": "From 10 minute meals to global cuisines, Gousto makes it easier than ever to cook fresh, flavour-packed dishes at home. Every week, choose from our massive, ever-changing menu of recipes and get everything you need delivered to your door – perfectly measured ingredients and easy step-by-step recipe cards. Whether you’re a total beginner or a confident cook, Gousto’s recipe boxes make dinner simpl…"
+    },
+    "journey": {
+     "narrative": [
+      {
+       "date": "2013-08",
+       "event": "Co-founders appeared on Dragons' Den",
+       "kind": "other",
+       "quote": "In August 2013, Gousto's co-founders appeared on the BBC's Dragons' Den.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gousto"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2015-12",
+       "event": "Raised £9m funding round",
+       "kind": "funding",
+       "quote": "In December 2015, Gousto raised £9m in funding from the Business Growth Fund, MMC Ventures, Unilever and the Angel Co-Fund, with a further £10m in November 2016.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gousto"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2016-10",
+       "event": "Co-founder won Young Entrepreneur award",
+       "kind": "other",
+       "quote": "In October 2016, Gousto's co-founder Timo Boldt was awarded IGD's 'Young Entrepreneur of the Year' award.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gousto"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2019-01",
+       "event": "Raised £18m funding round",
+       "kind": "funding",
+       "quote": "In January 2019, Gousto raised £18m in funding from Unilever Ventures, Hargreave Hale, MMC Ventures, the Angel CoFund, and fitness coach Joe Wicks.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gousto"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2019-07",
+       "event": "Raised £30m from private equity",
+       "kind": "funding",
+       "quote": "In July 2019, Gousto raised £30m in funding from private equity firm Perwyn.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gousto"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2020-02",
+       "event": "Partnered with The Meatless Farm Company",
+       "kind": "expansion",
+       "quote": "In February 2020, Gousto partnered with UK-based The Meatless Farm Company to build upon Gousto's objective of tapping into the growing audience of vegan and other consumers looking to reduce their meat consumption.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gousto"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2020-04",
+       "event": "Raised £33m funding round",
+       "kind": "funding",
+       "quote": "In April 2020, Gousto raised £33m in funding from Perwyn, BGF Ventures, and MMC Ventures, and Joe Wicks.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gousto"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2020-11",
+       "event": "Raised £25m, valuation over $1bn",
+       "kind": "funding",
+       "quote": "In November 2020, Gousto raised £25m in funding from existing backers Perwyn and BGF, implying a valuation of the company of over $1bn.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gousto"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2022-01",
+       "event": "Secured $150m equity and debt, valuation $1.7bn",
+       "kind": "funding",
+       "quote": "In January 2022, Gousto secured $150m (£110m) in equity and debt financing from SoftBank Vision Fund 2, Barclays, and HSBC implying a valuation of the company of $1.7bn (£1.25bn).",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gousto"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2023-02",
+       "event": "Valuation fell below £250m, 80% drop",
+       "kind": "crisis",
+       "quote": "When Gousto raised funds in February 2023, it did so at a valuation of less than £250m, representing a decrease of about 80% from its valuation of £1.4bn in 2022.",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gousto"
+       },
+       "verified": true,
+       "match": "exact"
+      }
+     ],
+     "dropped": 0,
+     "outcome": "struggling",
+     "outcomeQuote": "When Gousto raised funds in February 2023, it did so at a valuation of less than £250m, representing a decrease of about 80% from its valuation of £1.4bn in 2022.",
+     "whatItTook": "",
+     "lessons": [
+      "Securing multiple large funding rounds was essential for rapid growth, but over‑reliance on external capital can lead to valuation volatility.",
+      "Strategic partnerships, such as with The Meatless Farm Company, can broaden market appeal and address emerging consumer trends.",
+      "Early media exposure (e.g., Dragons' Den) helped raise brand awareness, which supported later fundraising efforts."
+     ]
+    },
+    "timeline": [
+     {
+      "date": "2012-04-12",
+      "event": "Founded in Shepherd's Bush",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q5588477"
+      },
+      "verified": true,
+      "kind": "founding"
+     },
+     {
+      "date": "2013-08",
+      "event": "Co-founders appeared on Dragons' Den",
+      "kind": "other",
+      "quote": "In August 2013, Gousto's co-founders appeared on the BBC's Dragons' Den.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Gousto"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2015-07-23",
+      "event": "First iOS app release (\"Gousto\", United Kingdom); 180,067 ratings today",
+      "source": {
+       "type": "appstore",
+       "url": "https://apps.apple.com/gb/app/gousto/id992607465"
+      },
+      "verified": true,
+      "kind": "product"
+     },
+     {
+      "date": "2015-12",
+      "event": "Raised £9m funding round",
+      "kind": "funding",
+      "quote": "In December 2015, Gousto raised £9m in funding from the Business Growth Fund, MMC Ventures, Unilever and the Angel Co-Fund, with a further £10m in November 2016.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Gousto"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2016-10",
+      "event": "Co-founder won Young Entrepreneur award",
+      "kind": "other",
+      "quote": "In October 2016, Gousto's co-founder Timo Boldt was awarded IGD's 'Young Entrepreneur of the Year' award.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Gousto"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2019-01",
+      "event": "Raised £18m funding round",
+      "kind": "funding",
+      "quote": "In January 2019, Gousto raised £18m in funding from Unilever Ventures, Hargreave Hale, MMC Ventures, the Angel CoFund, and fitness coach Joe Wicks.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Gousto"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2019-07",
+      "event": "Raised £30m from private equity",
+      "kind": "funding",
+      "quote": "In July 2019, Gousto raised £30m in funding from private equity firm Perwyn.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Gousto"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2020-02",
+      "event": "Partnered with The Meatless Farm Company",
+      "kind": "expansion",
+      "quote": "In February 2020, Gousto partnered with UK-based The Meatless Farm Company to build upon Gousto's objective of tapping into the growing audience of vegan and other consumers looking to reduce their meat consumption.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Gousto"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2020-04",
+      "event": "Raised £33m funding round",
+      "kind": "funding",
+      "quote": "In April 2020, Gousto raised £33m in funding from Perwyn, BGF Ventures, and MMC Ventures, and Joe Wicks.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Gousto"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2020-11",
+      "event": "Raised £25m, valuation over $1bn",
+      "kind": "funding",
+      "quote": "In November 2020, Gousto raised £25m in funding from existing backers Perwyn and BGF, implying a valuation of the company of over $1bn.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Gousto"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2022-01",
+      "event": "Secured $150m equity and debt, valuation $1.7bn",
+      "kind": "funding",
+      "quote": "In January 2022, Gousto secured $150m (£110m) in equity and debt financing from SoftBank Vision Fund 2, Barclays, and HSBC implying a valuation of the company of $1.7bn (£1.25bn).",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Gousto"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2023-02",
+      "event": "Valuation fell below £250m, 80% drop",
+      "kind": "crisis",
+      "quote": "When Gousto raised funds in February 2023, it did so at a valuation of less than £250m, representing a decrease of about 80% from its valuation of £1.4bn in 2022.",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Gousto"
+      },
+      "verified": true,
+      "match": "exact"
+     }
+    ]
+   },
+   {
+    "name": "Plated",
+    "country": "us",
+    "relation": "failed_attempt",
+    "similarity": 5,
+    "why": "US meal‑kit startup acquired and later shut down by Albertsons, exemplifying a failed venture",
+    "operatesInTargetMarket": false,
+    "verified": true,
+    "verifiedBy": [
+     "wikipedia",
+     "wikidata",
+     "appstore"
+    ],
+    "wiki": {
+     "title": "Plated (meal kits)",
+     "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)",
+     "description": "American meal kit service owned by Albertsons Companies, Inc",
+     "extract": "Plated was an American ingredient-and-recipe meal kit service that has been acquired by Albertsons. The company was founded in 2012 and became well known through its participation in Techstars in 2013, Shark Tank in 2014 and Beyond the Tank in 2015. Plated's founders, Nick Taranto and Josh Hix, earned a deal on Shark Tank that fell through, but negotiated a deal with a different Shark Tank investor after the show was filmed. The company accepted several rounds of venture capital investments and remained private until it was acquired by Albertsons in September 2017."
+    },
+    "facts": {
+     "qid": "Q39073838",
+     "url": "https://www.wikidata.org/wiki/Q39073838",
+     "inception": [
+      "2012"
+     ],
+     "dissolved": [
+      "2019"
+     ],
+     "country": [
+      "United States"
+     ],
+     "headquarters": [
+      "New York City"
+     ],
+     "founders": [
+      "Josh Hix"
+     ],
+     "ownedBy": [
+      "Albertsons"
+     ],
+     "website": [
+      "https://plated.com/"
+     ],
+     "industry": [
+      "meal kit"
+     ]
+    },
+    "targetApp": null,
+    "targetPresence": {
+     "status": "listed_only",
+     "ratings": 1,
+     "homeRatings": null
+    },
+    "firstApp": null,
+    "journey": {
+     "narrative": [
+      {
+       "date": "2012-11",
+       "event": "Founded and launched by Harvard classmates Nick Taranto and Josh Hix",
+       "kind": "founding",
+       "quote": "Founded by Harvard Business School classmates Nick Taranto and Josh Hix in 2012 and launched that November",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2013-03",
+       "event": "Joined Spring 2013 Techstars NY accelerator",
+       "kind": "other",
+       "quote": "selected to be in the Spring 2013 Techstars NY class",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2013-05",
+       "event": "Raised $1.4 million seed round",
+       "kind": "funding",
+       "quote": "It raised $1.4 million in seed round financing in May 2013 led by ff Venture Capital with angel investors that included TechStars, Manischewitz Company CEO Alain Bankier, Facebook's Andrew McCollom, and Paige Craig",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2013-07",
+       "event": "Delivered over 100,000 meals in NE and Midwest",
+       "kind": "expansion",
+       "quote": "The company surpassed 100,000 meals delivered in the northeast and midwest regions of the United States by July 2013",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2014-04-04",
+       "event": "Appeared on Shark Tank, struck $500k deal with Mark Cuban",
+       "kind": "other",
+       "quote": "That month, Plated appeared on episode 22 of the fifth season of Shark Tank, which aired on April 4, 2014; on the show, Plated struck a deal with Mark Cuban of $500,000 for 5.56% of the company",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2014-01",
+       "event": "Secured $5 million Series A funding",
+       "kind": "funding",
+       "quote": "In January 2014, Plated earned $5 million of Series A venture capital funding",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2014-08",
+       "event": "Raised additional $15 million new Series A",
+       "kind": "funding",
+       "quote": "The company raised an additional $15 million in funding in August 2014 of what was called new Series A funding from Venture Capital Dispatch",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2014-08",
+       "event": "Closed deal with Kevin O'Leary for undisclosed sum",
+       "kind": "other",
+       "quote": "Four months after the deal with Cuban fell through, the Plated founders made a deal with Shark Tank's Kevin O'Leary for an undisclosed sum",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2015-05-08",
+       "event": "Featured on Beyond the Tank TV show",
+       "kind": "other",
+       "quote": "The company was featured in the second episode of the first season of Beyond the Tank, which aired on May 8, 2015",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2015-06",
+       "event": "Projected to exceed $100 million revenue for the year",
+       "kind": "expansion",
+       "quote": "By the following month, the company was expected to surpass $100 million in revenue for the year",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2015-07",
+       "event": "Raised $35 million Series B funding",
+       "kind": "funding",
+       "quote": "In July 2015, Plated raised $35 million in Series B funding",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+       },
+       "verified": true,
+       "match": "exact"
+      },
+      {
+       "date": "2017-09-20",
+       "event": "Acquired by Albertsons for $300 million",
+       "kind": "acquisition",
+       "quote": "On September 20, 2017, Plated was acquired by Albertsons for $300 million",
+       "source": {
+        "type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+       },
+       "verified": true,
+       "match": "exact"
+      }
+     ],
+     "dropped": 0,
+     "outcome": "acquired",
+     "outcomeQuote": "On September 20, 2017, Plated was acquired by Albertsons for $300 million",
+     "whatItTook": "The company moved into sequentially larger fulfillment centers 14 times in its first three years due to growth",
+     "lessons": [
+      "Early accelerator participation (Techstars) can accelerate product launch and attract seed investors.",
+      "Multiple funding rounds ($5M‑$35M) were essential to scale operations and nationwide fulfillment.",
+      "Strategic acquisition can provide exit, but reliance on subscription model may end if parent shifts focus."
+     ]
+    },
+    "timeline": [
+     {
+      "date": "2012",
+      "event": "Founded by Josh Hix in New York City",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q39073838"
+      },
+      "verified": true,
+      "kind": "founding"
+     },
+     {
+      "date": "2013-03",
+      "event": "Joined Spring 2013 Techstars NY accelerator",
+      "kind": "other",
+      "quote": "selected to be in the Spring 2013 Techstars NY class",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2013-05",
+      "event": "Raised $1.4 million seed round",
+      "kind": "funding",
+      "quote": "It raised $1.4 million in seed round financing in May 2013 led by ff Venture Capital with angel investors that included TechStars, Manischewitz Company CEO Alain Bankier, Facebook's Andrew McCollom, and Paige Craig",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2013-07",
+      "event": "Delivered over 100,000 meals in NE and Midwest",
+      "kind": "expansion",
+      "quote": "The company surpassed 100,000 meals delivered in the northeast and midwest regions of the United States by July 2013",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2014-01",
+      "event": "Secured $5 million Series A funding",
+      "kind": "funding",
+      "quote": "In January 2014, Plated earned $5 million of Series A venture capital funding",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2014-04-04",
+      "event": "Appeared on Shark Tank, struck $500k deal with Mark Cuban",
+      "kind": "other",
+      "quote": "That month, Plated appeared on episode 22 of the fifth season of Shark Tank, which aired on April 4, 2014; on the show, Plated struck a deal with Mark Cuban of $500,000 for 5.56% of the company",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2014-08",
+      "event": "Raised additional $15 million new Series A",
+      "kind": "funding",
+      "quote": "The company raised an additional $15 million in funding in August 2014 of what was called new Series A funding from Venture Capital Dispatch",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2014-08",
+      "event": "Closed deal with Kevin O'Leary for undisclosed sum",
+      "kind": "other",
+      "quote": "Four months after the deal with Cuban fell through, the Plated founders made a deal with Shark Tank's Kevin O'Leary for an undisclosed sum",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2015-05-08",
+      "event": "Featured on Beyond the Tank TV show",
+      "kind": "other",
+      "quote": "The company was featured in the second episode of the first season of Beyond the Tank, which aired on May 8, 2015",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2015-06",
+      "event": "Projected to exceed $100 million revenue for the year",
+      "kind": "expansion",
+      "quote": "By the following month, the company was expected to surpass $100 million in revenue for the year",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2015-07",
+      "event": "Raised $35 million Series B funding",
+      "kind": "funding",
+      "quote": "In July 2015, Plated raised $35 million in Series B funding",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2017-09-20",
+      "event": "Acquired by Albertsons for $300 million",
+      "kind": "acquisition",
+      "quote": "On September 20, 2017, Plated was acquired by Albertsons for $300 million",
+      "source": {
+       "type": "wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Plated_(meal_kits)"
+      },
+      "verified": true,
+      "match": "exact"
+     },
+     {
+      "date": "2019",
+      "event": "Dissolved / shut down",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q39073838"
+      },
+      "verified": true,
+      "kind": "outcome"
+     },
+     {
+      "date": null,
+      "event": "Owned by / part of Albertsons",
+      "source": {
+       "type": "wikidata",
+       "url": "https://www.wikidata.org/wiki/Q39073838"
+      },
+      "verified": true,
+      "kind": "outcome"
+     }
+    ]
+   },
+   {
+    "name": "HomeChef",
+    "country": "us",
+    "relation": "same_model_other_market",
+    "similarity": 5,
+    "why": "US meal‑kit company with a subscription model targeting time‑pressed consumers",
+    "operatesInTargetMarket": false,
+    "verified": true,
+    "verifiedBy": [
+     "appstore"
+    ],
+    "wiki": null,
+    "facts": null,
+    "targetApp": null,
+    "targetPresence": {
+     "status": "listed_only",
+     "ratings": 2,
+     "homeRatings": 6
+    },
+    "firstApp": {
+     "appId": 1453308788,
+     "name": "HomeChef - Cooking Schedule",
+     "seller": "YI SU",
+     "country": "us",
+     "ratings": 6,
+     "rating": 3.2,
+     "firstRelease": "2019-02-22",
+     "lastUpdate": "2026-04-23",
+     "genre": "Food & Drink",
+     "price": "Free",
+     "url": "https://apps.apple.com/us/app/homechef-cooking-schedule/id1453308788",
+     "description": "Your Personal Kitchen Assistant Tired of asking yourself, \"What should I cook today?\" HomeChef makes meal planning effortless. Build your own private recipe collection and arrange your weekly menu with ease. Curate Your Own Recipe Library With HomeChef, you can easily record your favorite dishes. Simply enter the name of the dish to make daily meal planning as simple as ordering from a menu. Smar…"
+    },
+    "timeline": [
+     {
+      "date": "2019-02-22",
+      "event": "First iOS app release (\"HomeChef - Cooking Schedule\", United States); 6 ratings today",
+      "source": {
+       "type": "appstore",
+       "url": "https://apps.apple.com/us/app/homechef-cooking-schedule/id1453308788"
+      },
+      "verified": true,
+      "kind": "product"
+     }
+    ]
+   },
+   {
+    "name": "FreshMenu",
+    "country": "in",
+    "relation": "direct_competitor",
+    "similarity": 5,
+    "why": "India‑based meal‑kit startup offering weekly subscription boxes of pre‑portioned ingredients for home cooking",
+    "operatesInTargetMarket": true,
+    "verified": false,
+    "verifiedBy": [],
+    "wiki": null,
+    "facts": null,
+    "targetApp": null,
+    "targetPresence": {
+     "status": "none"
+    },
+    "firstApp": null,
+    "timeline": []
+   },
+   {
+    "name": "Chef's Basket",
+    "country": "in",
+    "relation": "direct_competitor",
+    "similarity": 4,
+    "why": "Indian service delivering curated ingredient kits with recipes, targeting urban professionals",
+    "operatesInTargetMarket": true,
+    "verified": false,
+    "verifiedBy": [],
+    "wiki": null,
+    "facts": null,
+    "targetApp": null,
+    "timeline": []
+   },
+   {
+    "name": "Cookit",
+    "country": "sg",
+    "relation": "same_model_other_market",
+    "similarity": 4,
+    "why": "Singapore‑based meal‑kit provider serving the Southeast Asian market with weekly subscriptions",
+    "operatesInTargetMarket": false,
+    "verified": false,
+    "verifiedBy": [],
+    "wiki": null,
+    "facts": null,
+    "targetApp": null,
+    "timeline": []
+   },
+   {
+    "name": "Moriarty's Kitchen",
+    "country": "au",
+    "relation": "same_model_other_market",
+    "similarity": 4,
+    "why": "Australian meal‑kit service delivering pre‑portioned ingredients to busy professionals",
+    "operatesInTargetMarket": false,
+    "verified": false,
+    "verifiedBy": [],
+    "wiki": null,
+    "facts": null,
+    "targetApp": null,
+    "timeline": []
+   },
+   {
+    "name": "MealBox",
+    "country": "br",
+    "relation": "same_model_other_market",
+    "similarity": 4,
+    "why": "Brazilian meal‑kit startup delivering weekly ingredient boxes to urban households",
+    "operatesInTargetMarket": false,
+    "verified": false,
+    "verifiedBy": [],
+    "wiki": null,
+    "facts": null,
+    "targetApp": null,
+    "timeline": []
+   },
+   {
+    "name": "Kochbox",
+    "country": "de",
+    "relation": "adjacent",
+    "similarity": 3,
+    "why": "German grocery‑delivery startup that offers recipe bundles but focuses on grocery rather than full meal kits",
+    "operatesInTargetMarket": false,
+    "verified": false,
+    "verifiedBy": [],
+    "wiki": null,
+    "facts": null,
+    "targetApp": null,
+    "timeline": []
+   },
+   {
+    "name": "Kraft Heinz Meal Kits (Kraft Meal Kit)",
+    "country": "us",
+    "relation": "adjacent",
+    "similarity": 2,
+    "why": "Brand‑led limited‑time meal‑kit offerings, not a dedicated subscription service",
+    "operatesInTargetMarket": false,
+    "verified": false,
+    "verifiedBy": [],
+    "wiki": null,
+    "facts": null,
+    "targetApp": null,
+    "timeline": []
+   }
+  ],
+  "markets": [
+   {
+    "country": "in",
+    "countryName": "India",
+    "apps": [
+     {
+      "appId": 533785308,
+      "name": "Good Food: Recipe Finder",
+      "seller": "Immediate Media Company Limited",
+      "country": "in",
+      "ratings": 43,
+      "rating": 4.7,
+      "firstRelease": "2012-10-10",
+      "lastUpdate": "2026-12-10",
+      "genre": "Magazines & Newspapers",
+      "price": "Free",
+      "url": "https://apps.apple.com/in/app/good-food-recipe-finder/id533785308",
+      "description": "Welcome to the ultimate cooking app, packed with smart meal plans, recipes, dinner ideas, baking inspiration and expert tutorials to help you cook with confidence and get better results in the kitchen. The Good Food app brings all your cooking essentials together in one place, making everyday meals easier and more enjoyable. With a subscription, you can explore brand new recipes every month, so y…",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6739449635,
+      "name": "Mangerate Recipe Manager",
+      "seller": "PYXUS CONSULTING LLC",
+      "country": "in",
+      "ratings": 0,
+      "rating": null,
+      "firstRelease": "2025-10-08",
+      "lastUpdate": "2026-12-10",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/in/app/mangerate-recipe-manager/id6739449635",
+      "description": "WHERE DID I PUT THAT RECIPE? Your inbox? An old message? Somewhere on Instagram? With Mangerate, your recipes are already there when you need them. The recipes you discover today. The ones you’ve made for years. The family favorites you want to keep forever. Give them all a home. FOUND A RECIPE YOU WANT TO KEEP? Instagram. TikTok. Your favorite recipe website. Share it with Mangerate and import i…",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6761705749,
+      "name": "Recipe Fox: Import, Save, Cook",
+      "seller": "Day Two",
+      "country": "in",
+      "ratings": 0,
+      "rating": null,
+      "firstRelease": "2026-04-13",
+      "lastUpdate": "2026-12-09",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/in/app/recipe-fox-import-save-cook/id6761705749",
+      "description": "Your favourite recipes, all in one place. Save from TikTok, Instagram and recipe websites, then make them part of your own recipe book. No subscription. No ads. SAVE THE RECIPES YOU LOVE Share a post or recipe link with Recipe Fox, or paste a link into the app. Save the ingredients and steps without the blog clutter. Check the preview before adding it to your collection. TikTok recipes can also b…",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6795552739,
+      "name": "Vegan Recipes: 100 Dishes",
+      "seller": "Devpool",
+      "country": "in",
+      "ratings": 0,
+      "rating": null,
+      "firstRelease": "2026-08-02",
+      "lastUpdate": "2026-08-02",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/in/app/vegan-recipes-100-dishes/id6795552739",
+      "description": "Cook plant-based every day without losing your evening to it. Vegan Recipes brings together 100 fully plant-based recipes, each one photographed, timed and written to be cooked on a weeknight. No feed to scroll, no video to sit through: open the app, pick a dish, start cooking. COOK WITH WHAT YOU HAVE This is the feature that changes everything. Tick off the ingredients sitting in your fridge and…",
+      "term": "recipe subscription"
+     }
+    ],
+    "totalRatings": 43,
+    "topRatings": 43
+   },
+   {
+    "country": "us",
+    "countryName": "United States",
+    "apps": [
+     {
+      "appId": 312101965,
+      "name": "Bon Appétit: Recipes & Cooking",
+      "seller": "Advance Magazine Publishers Inc.",
+      "country": "us",
+      "ratings": 99372,
+      "rating": 4.7,
+      "firstRelease": "2009-04-24",
+      "lastUpdate": "2026-12-06",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/us/app/bon-app%C3%A9tit-recipes-cooking/id312101965",
+      "description": "Your next favorite recipe starts here. Discover thousands of trusted recipes, personalized recommendations, and inspiration from the Bon Appétit editors and Test Kitchen—all in one app. From easy weeknight dinners to special gatherings, find recipes for every day, mood, and occasion. With Test Kitchen expertise, expert guidance, and practical cooking tools at your fingertips, it's easier to find …",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 976642810,
+      "name": "Blue Apron: Meal Kit Delivery",
+      "seller": "Blue Apron Inc.",
+      "country": "us",
+      "ratings": 41629,
+      "rating": 4.7,
+      "firstRelease": "2015-07-15",
+      "lastUpdate": "2026-12-14",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/us/app/blue-apron-meal-kit-delivery/id976642810",
+      "description": "Meet the new Blue Apron. Over the years, we’ve shipped more than 530 million meal kits. Now, we’re making Blue Apron more convenient than ever. Key features: - No subscription needed: Order what you want without committing to weekly deliveries. - Faster, easier meals: Save more time with new pre-made and minimal-prep meals. - Same dedication to quality: From chef-designed recipes to the freshest …",
+      "term": "pre‑portioned meal kit"
+     },
+     {
+      "appId": 994918972,
+      "name": "Home Chef: Meal Kit Delivery",
+      "seller": "Relish Labs LLC",
+      "country": "us",
+      "ratings": 36633,
+      "rating": 4.8,
+      "firstRelease": "2015-05-30",
+      "lastUpdate": "2026-12-09",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/us/app/home-chef-meal-kit-delivery/id994918972",
+      "description": "Savor the convenience of two incredible meal delivery experiences in one app. Meet Home Chef and Tempo - your go-to solutions for delicious, hassle-free meals that fit your lifestyle. The Home Chef app makes every step of ordering, cooking, and reviewing our simple, delicious meals even easier. Home Chef: Delicious, Meal Kit Magic Whatever moments you’re tackling, Home Chef makes cooking dinner q…",
+      "term": "pre‑portioned meal kit"
+     },
+     {
+      "appId": 1545961260,
+      "name": "Green Chef: Healthy Meal Kits",
+      "seller": "Green Chef Corporation",
+      "country": "us",
+      "ratings": 24036,
+      "rating": 4.7,
+      "firstRelease": "2021-02-25",
+      "lastUpdate": "2026-12-16",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/us/app/green-chef-healthy-meal-kits/id1545961260",
+      "description": "The #1 meal kit for eating well! Our meal plans cover options for every lifestyle including Mediterranean, Plant Based, GIG-certified Gluten Free, High Protein, Calorie Smart, Carb Smart, Functional Nutrition and Quick & Easy to help you look after your body. Download the app today and get your favorite recipes delivered directly to your door. Green Chef is a certified organic meal kit company co…",
+      "term": "pre‑portioned meal kit"
+     },
+     {
+      "appId": 1133637674,
+      "name": "Samsung Food: Meal Planner",
+      "seller": "Foodient Ltd",
+      "country": "us",
+      "ratings": 6519,
+      "rating": 4.8,
+      "firstRelease": "2016-07-15",
+      "lastUpdate": "2026-05-11",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/us/app/samsung-food-meal-planner/id1133637674",
+      "description": "Samsung Food — The Most Powerful Free Meal Planning App What if your meal planner could do it all — for free? Samsung Food brings you everything you need to plan meals, save recipes, shop smarter, and cook better. All in one place. We help millions of home cooks — from beginners to pros — eat healthier, save time, reduce food waste, and enjoy cooking more. With Samsung Food, you can: • Discover o…",
+      "term": "recipe subscription"
+     }
+    ],
+    "totalRatings": 208189,
+    "topRatings": 99372
+   },
+   {
+    "country": "gb",
+    "countryName": "United Kingdom",
+    "apps": [
+     {
+      "appId": 533785308,
+      "name": "Good Food: Recipe Finder",
+      "seller": "Immediate Media Company Limited",
+      "country": "gb",
+      "ratings": 48898,
+      "rating": 4.7,
+      "firstRelease": "2012-09-19",
+      "lastUpdate": "2026-12-10",
+      "genre": "Magazines & Newspapers",
+      "price": "Free",
+      "url": "https://apps.apple.com/gb/app/good-food-recipe-finder/id533785308",
+      "description": "Welcome to the ultimate cooking app, packed with smart meal plans, recipes, dinner ideas, baking inspiration and expert tutorials to help you cook with confidence and get better results in the kitchen. The Good Food app brings all your cooking essentials together in one place, making everyday meals easier and more enjoyable. With a subscription, you can explore brand new recipes every month, so y…",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 1082694834,
+      "name": "SimplyCook Recipe Inspiration",
+      "seller": "Simplycook Limited",
+      "country": "gb",
+      "ratings": 13476,
+      "rating": 4.6,
+      "firstRelease": "2016-04-27",
+      "lastUpdate": "2026-12-08",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/gb/app/simplycook-recipe-inspiration/id1082694834",
+      "description": "Find inspiration for what to cook and always know which fresh items you need for your SimplyCook recipes with our app. SimplyCook is the UK's top rated recipe kit and the new way to cook delicious, authentic dishes, without the usual planning, expense or cooking time. We hand-pick and blend authentic flavour ingredients and deliver them through your letterbox, along with easy to follow recipes. S…",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6468674686,
+      "name": "Guardian Feast: Daily Recipes",
+      "seller": "Guardian News & Media Ltd",
+      "country": "gb",
+      "ratings": 6468,
+      "rating": 4.8,
+      "firstRelease": "2024-03-27",
+      "lastUpdate": "2026-12-14",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/gb/app/guardian-feast-daily-recipes/id6468674686",
+      "description": "This festive season, get ahead of your plans with over 8,000 recipes to choose from. Find unique flavours, explore different cuisines and expand your repertoire with a 14-day free trial of the Feast app. Or if you are already a Guardian subscriber, sign in to see if Feast is included in your subscription. The Feast app is filled with daily inspiration from our world-class cooks – including Meera …",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6670216494,
+      "name": "Mob: Meal Planner and Recipes",
+      "seller": "Mouth Group Limited",
+      "country": "gb",
+      "ratings": 5606,
+      "rating": 4.6,
+      "firstRelease": "2024-09-06",
+      "lastUpdate": "2026-12-08",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/gb/app/mob-meal-planner-and-recipes/id6670216494",
+      "description": "Join 4 million+ home cooks who've made weeknight cooking easy. Plan your week, build your shopping list in a tap, and never cook the same thing twice. Apple App of the Day and featured by Apple. Rated 4.5 stars by our community and loved in the press. Mob turns cooking from a daily scramble into the best part of your day. Whether you want to get organised, eat a little healthier, or just stop mak…",
+      "term": "pre‑portioned meal kit"
+     },
+     {
+      "appId": 981637806,
+      "name": "Eat This Much - Meal Planner",
+      "seller": "Eat This Much Inc.",
+      "country": "gb",
+      "ratings": 1704,
+      "rating": 4.6,
+      "firstRelease": "2015-06-15",
+      "lastUpdate": "2026-12-10",
+      "genre": "Health & Fitness",
+      "price": "Free",
+      "url": "https://apps.apple.com/gb/app/eat-this-much-meal-planner/id981637806",
+      "description": "Know what to eat to reach your calorie and macro goals. Eat This Much builds personalized meal plans around your food preferences, nutrition targets, budget, and schedule. Follow your plan and your calories and macros are already worked out. When plans change, easily swap in what you actually ate, or skip planning and log your meals from scratch. PERSONALIZED MEAL PLANS IN SECONDS • Choose an eat…",
+      "term": "pre‑portioned meal kit"
+     }
+    ],
+    "totalRatings": 76152,
+    "topRatings": 48898
+   },
+   {
+    "country": "fr",
+    "countryName": "France",
+    "apps": [
+     {
+      "appId": 533785308,
+      "name": "Good Food: Recipe Finder",
+      "seller": "Immediate Media Company Limited",
+      "country": "fr",
+      "ratings": 223,
+      "rating": 4.7,
+      "firstRelease": "2012-09-19",
+      "lastUpdate": "2026-12-10",
+      "genre": "Magazines & Newspapers",
+      "price": "Gratuit",
+      "url": "https://apps.apple.com/fr/app/good-food-recipe-finder/id533785308",
+      "description": "What's for dinner? Good Food takes the guesswork out of cooking. Discover thousands of trusted, kitchen-tested recipes, plan your week in minutes, and shop with a grocery list that builds itself. Whether you're hosting friends and family on a Tuesday or hosting the whole neighbourhood, Good Food helps you find the right dish for the moment - and makes getting it on the table simple. WHAT YOU CAN …",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6762554562,
+      "name": "MacroChef: Zéro Math Meal Prep",
+      "seller": "Codzilla Sarl",
+      "country": "fr",
+      "ratings": 0,
+      "rating": null,
+      "firstRelease": "2026-05-28",
+      "lastUpdate": "2026-12-11",
+      "genre": "Health & Fitness",
+      "price": "Gratuit",
+      "url": "https://apps.apple.com/fr/app/macrochef-z%C3%A9ro-math-meal-prep/id6762554562",
+      "description": "MacroChef transforme les aliments que tu choisis en quantités exactes à cuisiner. Choisis tes ingrédients ou une recette, et le chef dose chacun d'eux pour que chaque portion tombe sur tes calories et tes macros. Zéro calcul, rien à noter. COMMENT ÇA MARCHE • Tes objectifs en une minute : quelques questions sur ton corps, ton activité et ton objectif, et tes calories, protéines, glucides et lipid…",
+      "term": "pre‑portioned meal kit"
+     }
+    ],
+    "totalRatings": 223,
+    "topRatings": 223
+   },
+   {
+    "country": "de",
+    "countryName": "Germany",
+    "apps": [
+     {
+      "appId": 533785308,
+      "name": "Good Food: Recipe Finder",
+      "seller": "Immediate Media Company Limited",
+      "country": "de",
+      "ratings": 241,
+      "rating": 4.6,
+      "firstRelease": "2012-09-19",
+      "lastUpdate": "2026-12-10",
+      "genre": "Magazines & Newspapers",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/de/app/good-food-recipe-finder/id533785308",
+      "description": "What's for dinner? Good Food takes the guesswork out of cooking. Discover thousands of trusted, kitchen-tested recipes, plan your week in minutes, and shop with a grocery list that builds itself. Whether you're hosting friends and family on a Tuesday or hosting the whole neighbourhood, Good Food helps you find the right dish for the moment - and makes getting it on the table simple. WHAT YOU CAN …",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6761705749,
+      "name": "Recipe Fox: Rezepte speichern",
+      "seller": "Day Two",
+      "country": "de",
+      "ratings": 3,
+      "rating": 4.7,
+      "firstRelease": "2026-04-13",
+      "lastUpdate": "2026-12-09",
+      "genre": "Food & Drink",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/de/app/recipe-fox-rezepte-speichern/id6761705749",
+      "description": "Recipe Fox ist dein persönliches Kochbuch - ohne Abo, ohne Werbung, ohne Algorithmus. Speichere Rezepte von jeder Website, von TikTok oder Instagram. Einmal zahlen, für immer nutzen. REZEPTE VON ÜBERALL SPEICHERN Füge einen Rezept-Link ein oder tippe in Safari, TikTok, Instagram oder jedem anderen Browser auf Teilen und wähle Recipe Fox. Recipe Fox entfernt den Blog-Ballast und speichert nur, was…",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6762063172,
+      "name": "MiseMate: Meal Prep & Planer",
+      "seller": "Rene Fandida",
+      "country": "de",
+      "ratings": 0,
+      "rating": null,
+      "firstRelease": "2026-04-15",
+      "lastUpdate": "2026-10-17",
+      "genre": "Food & Drink",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/de/app/misemate-meal-prep-planer/id6762063172",
+      "description": "Schlauer kochen. Leichter einkaufen. Weniger wegwerfen. MiseMate ist dein Küchenbegleiter für alles: Rezepte entdecken, Zutaten umrechnen, smarte Einkaufslisten, Schritt-für-Schritt-Kochen und KI-Unterstützung – in einem durchgängigen Ablauf. ÜBER 2 MIO. REZEPTE ENTDECKEN Stöbere durch 370 integrierte Rezepte aus über 30 Küchen oder durchsuche online 2 Millionen weitere mit Edamam. Entdecke kurat…",
+      "term": "pre‑portioned meal kit"
+     }
+    ],
+    "totalRatings": 244,
+    "topRatings": 241
+   },
+   {
+    "country": "br",
+    "countryName": "Brazil",
+    "apps": [
+     {
+      "appId": 533785308,
+      "name": "Good Food: Recipe Finder",
+      "seller": "Immediate Media Company Limited",
+      "country": "br",
+      "ratings": 12,
+      "rating": 4.3,
+      "firstRelease": "2022-11-14",
+      "lastUpdate": "2026-12-10",
+      "genre": "Magazines & Newspapers",
+      "price": "Grátis",
+      "url": "https://apps.apple.com/br/app/good-food-recipe-finder/id533785308",
+      "description": "What's for dinner? Good Food takes the guesswork out of cooking. Discover thousands of trusted, kitchen-tested recipes, plan your week in minutes, and shop with a grocery list that builds itself. Whether you're hosting friends and family on a Tuesday or hosting the whole neighbourhood, Good Food helps you find the right dish for the moment - and makes getting it on the table simple. WHAT YOU CAN …",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6761705749,
+      "name": "Recipe Fox: Import, Save, Cook",
+      "seller": "Day Two",
+      "country": "br",
+      "ratings": 0,
+      "rating": null,
+      "firstRelease": "2026-04-13",
+      "lastUpdate": "2026-12-09",
+      "genre": "Food & Drink",
+      "price": "Grátis",
+      "url": "https://apps.apple.com/br/app/recipe-fox-import-save-cook/id6761705749",
+      "description": "Recipe Fox is your personal recipe collection - no subscription, no ads, no algorithm. Save from recipe websites, TikTok, or Instagram. Pay once, own it forever. SAVE FROM ANYWHERE Paste any recipe URL, or tap Share in Safari, TikTok, Instagram, or any browser and pick Recipe Fox. Recipe Fox strips away the blog clutter and saves just what you need: ingredients and steps. A preview lets you confi…",
+      "term": "recipe subscription"
+     }
+    ],
+    "totalRatings": 12,
+    "topRatings": 12
+   },
+   {
+    "country": "id",
+    "countryName": "Indonesia",
+    "apps": [
+     {
+      "appId": 533785308,
+      "name": "Good Food: Recipe Finder",
+      "seller": "Immediate Media Company Limited",
+      "country": "id",
+      "ratings": 2,
+      "rating": 5,
+      "firstRelease": "2022-11-14",
+      "lastUpdate": "2026-12-10",
+      "genre": "Magazines & Newspapers",
+      "price": "Free",
+      "url": "https://apps.apple.com/id/app/good-food-recipe-finder/id533785308",
+      "description": "Welcome to the ultimate cooking app, packed with smart meal plans, recipes, dinner ideas, baking inspiration and expert tutorials to help you cook with confidence and get better results in the kitchen. The Good Food app brings all your cooking essentials together in one place, making everyday meals easier and more enjoyable. With a subscription, you can explore brand new recipes every month, so y…",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6761705749,
+      "name": "Recipe Fox: Import, Save, Cook",
+      "seller": "Day Two",
+      "country": "id",
+      "ratings": 0,
+      "rating": null,
+      "firstRelease": "2026-04-13",
+      "lastUpdate": "2026-12-09",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/id/app/recipe-fox-import-save-cook/id6761705749",
+      "description": "Your favourite recipes, all in one place. Save from TikTok, Instagram and recipe websites, then make them part of your own recipe book. No subscription. No ads. SAVE THE RECIPES YOU LOVE Share a post or recipe link with Recipe Fox, or paste a link into the app. Save the ingredients and steps without the blog clutter. Check the preview before adding it to your collection. TikTok recipes can also b…",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6795552739,
+      "name": "Vegan Recipes: 100 Dishes",
+      "seller": "Devpool",
+      "country": "id",
+      "ratings": 0,
+      "rating": null,
+      "firstRelease": "2026-08-02",
+      "lastUpdate": "2026-08-02",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/id/app/vegan-recipes-100-dishes/id6795552739",
+      "description": "Cook plant-based every day without losing your evening to it. Vegan Recipes brings together 100 fully plant-based recipes, each one photographed, timed and written to be cooked on a weeknight. No feed to scroll, no video to sit through: open the app, pick a dish, start cooking. COOK WITH WHAT YOU HAVE This is the feature that changes everything. Tick off the ingredients sitting in your fridge and…",
+      "term": "recipe subscription"
+     }
+    ],
+    "totalRatings": 2,
+    "topRatings": 2
+   },
+   {
+    "country": "ng",
+    "countryName": "Nigeria",
+    "apps": [
+     {
+      "appId": 1617055933,
+      "name": "Arabesque: Arabic Food Recipes",
+      "seller": "Aalto Studio FZE",
+      "country": "ng",
+      "ratings": 6,
+      "rating": 4.3,
+      "firstRelease": "2022-06-09",
+      "lastUpdate": "2026-10-17",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/ng/app/arabesque-arabic-food-recipes/id1617055933",
+      "description": "Prepare healthy and delicious Mediterranean-style meals in the comfort of your own home with video recipes from Arabesque Kitchen+. Choose from a collection of easy-to-follow recipes, each with its own shopping list and video instructions. Arabesque Kitchen+ has a recipe for every diet, including vegetarian and vegan recipes. Our most popular Mediterranean food recipes include: * Almond tagine * …",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6739449635,
+      "name": "Mangerate Recipe Manager",
+      "seller": "PYXUS CONSULTING LLC",
+      "country": "ng",
+      "ratings": 0,
+      "rating": null,
+      "firstRelease": "2025-10-08",
+      "lastUpdate": "2026-12-10",
+      "genre": "Food & Drink",
+      "price": "Free",
+      "url": "https://apps.apple.com/ng/app/mangerate-recipe-manager/id6739449635",
+      "description": "WHERE DID I PUT THAT RECIPE? Your inbox? An old message? Somewhere on Instagram? With Mangerate, your recipes are already there when you need them. The recipes you discover today. The ones you’ve made for years. The family favorites you want to keep forever. Give them all a home. FOUND A RECIPE YOU WANT TO KEEP? Instagram. TikTok. Your favorite recipe website. Share it with Mangerate and import i…",
+      "term": "recipe subscription"
+     }
+    ],
+    "totalRatings": 6,
+    "topRatings": 6
+   },
+   {
+    "country": "jp",
+    "countryName": "Japan",
+    "apps": [
+     {
+      "appId": 533785308,
+      "name": "Good Food: Recipe Finder",
+      "seller": "Immediate Media Company Limited",
+      "country": "jp",
+      "ratings": 15,
+      "rating": 4.5,
+      "firstRelease": "2012-10-10",
+      "lastUpdate": "2026-12-10",
+      "genre": "Magazines & Newspapers",
+      "price": "無料",
+      "url": "https://apps.apple.com/jp/app/good-food-recipe-finder/id533785308",
+      "description": "What's for dinner? Good Food takes the guesswork out of cooking. Discover thousands of trusted, kitchen-tested recipes, plan your week in minutes, and shop with a grocery list that builds itself. Whether you're hosting friends and family on a Tuesday or hosting the whole neighbourhood, Good Food helps you find the right dish for the moment - and makes getting it on the table simple. WHAT YOU CAN …",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6739449635,
+      "name": "Mangerate Recipe Manager",
+      "seller": "PYXUS CONSULTING LLC",
+      "country": "jp",
+      "ratings": 0,
+      "rating": null,
+      "firstRelease": "2025-10-08",
+      "lastUpdate": "2026-12-10",
+      "genre": "Food & Drink",
+      "price": "無料",
+      "url": "https://apps.apple.com/jp/app/mangerate-recipe-manager/id6739449635",
+      "description": "WHERE DID I PUT THAT RECIPE? Your inbox? An old message? Somewhere on Instagram? With Mangerate, your recipes are already there when you need them. The recipes you discover today. The ones you’ve made for years. The family favorites you want to keep forever. Give them all a home. FOUND A RECIPE YOU WANT TO KEEP? Instagram. TikTok. Your favorite recipe website. Share it with Mangerate and import i…",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6761705749,
+      "name": "Recipe Fox: Import, Save, Cook",
+      "seller": "Day Two",
+      "country": "jp",
+      "ratings": 0,
+      "rating": null,
+      "firstRelease": "2026-04-13",
+      "lastUpdate": "2026-12-09",
+      "genre": "Food & Drink",
+      "price": "無料",
+      "url": "https://apps.apple.com/jp/app/recipe-fox-import-save-cook/id6761705749",
+      "description": "Recipe Fox is your personal recipe collection - no subscription, no ads, no algorithm. Save from recipe websites, TikTok, or Instagram. Pay once, own it forever. SAVE FROM ANYWHERE Paste any recipe URL, or tap Share in Safari, TikTok, Instagram, or any browser and pick Recipe Fox. Recipe Fox strips away the blog clutter and saves just what you need: ingredients and steps. A preview lets you confi…",
+      "term": "recipe subscription"
+     }
+    ],
+    "totalRatings": 15,
+    "topRatings": 15
+   },
+   {
+    "country": "mx",
+    "countryName": "Mexico",
+    "apps": [
+     {
+      "appId": 533785308,
+      "name": "Good Food: Recipe Finder",
+      "seller": "Immediate Media Company Limited",
+      "country": "mx",
+      "ratings": 8,
+      "rating": 5,
+      "firstRelease": "2022-11-14",
+      "lastUpdate": "2026-12-10",
+      "genre": "Magazines & Newspapers",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/mx/app/good-food-recipe-finder/id533785308",
+      "description": "What's for dinner? Good Food takes the guesswork out of cooking. Discover thousands of trusted, kitchen-tested recipes, plan your week in minutes, and shop with a grocery list that builds itself. Whether you're hosting friends and family on a Tuesday or hosting the whole neighbourhood, Good Food helps you find the right dish for the moment - and makes getting it on the table simple. WHAT YOU CAN …",
+      "term": "recipe subscription"
+     },
+     {
+      "appId": 6761705749,
+      "name": "Recipe Fox: Import, Save, Cook",
+      "seller": "Day Two",
+      "country": "mx",
+      "ratings": 1,
+      "rating": 5,
+      "firstRelease": "2026-04-13",
+      "lastUpdate": "2026-12-09",
+      "genre": "Food & Drink",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/mx/app/recipe-fox-import-save-cook/id6761705749",
+      "description": "Recipe Fox is your personal recipe collection - no subscription, no ads, no algorithm. Save from recipe websites, TikTok, or Instagram. Pay once, own it forever. SAVE FROM ANYWHERE Paste any recipe URL, or tap Share in Safari, TikTok, Instagram, or any browser and pick Recipe Fox. Recipe Fox strips away the blog clutter and saves just what you need: ingredients and steps. A preview lets you confi…",
+      "term": "recipe subscription"
+     }
+    ],
+    "totalRatings": 9,
+    "topRatings": 8
+   }
+  ],
+  "droppedEvents": 0,
+  "localGap": {
+   "answer": "Indian consumers favor cheaper home‑cooking or part‑time cooks over premium kit subscriptions.",
+   "reasons": [
+    {
+     "label": "A cook costs less",
+     "detail": "Hiring a part‑time cook for daily meals costs about the same as a weekly kit subscription.",
+     "kind": "cheaper_substitute"
+    },
+    {
+     "label": "Meal planning habit",
+     "detail": "Most families plan meals weekly and shop markets, not relying on delivered kits.",
+     "kind": "habit"
+    },
+    {
+     "label": "Logistics complexity",
+     "detail": "Cold‑chain delivery to dense, multi‑apartment cities is costly and unreliable.",
+     "kind": "infrastructure"
+    }
+   ],
+   "substitute": "Buying fresh produce daily or hiring a part‑time cook",
+   "wouldWorkIf": "Cold‑chain costs drop and price‑sensitive kits match local budgets"
+  }
+ },
+ "differentiation": null,
+ "assumptions": [],
+ "interviews": [],
+ "evidence": [],
+ "research": null,
+ "decision": null,
+ "memo": null,
+ "usage": {
+  "calls": 11,
+  "cachedCalls": 5,
+  "promptTokens": 16562,
+  "completionTokens": 10022,
+  "byProvider": {
+   "groq:gpt-oss-120b": {
+    "calls": 10,
+    "tokens": 24742
+   },
+   "groq:qwen3.8-27b": {
+    "calls": 1,
+    "tokens": 1842
+   }
+  },
+  "byAgent": {
+   "scout.concept": {
+    "calls": 1,
+    "tokens": 1609
+   },
+   "scout.journey": {
+    "calls": 4,
+    "tokens": 10294
+   },
+   "scout.verdict": {
+    "calls": 6,
+    "tokens": 14681
+   }
+  }
+ },
+ "timings": {
+  "precedents": {
+   "ms": 3738,
+   "calls": 2,
+   "tokens": 4809
+  }
+ },
+ "log": [
+  {
+   "t": "2026-12-17T11:01:23.713Z",
+   "agent": "scout",
+   "msg": "Abstracting the business model and listing candidate precedents worldwide…",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:01:26.695Z",
+   "agent": "scout",
+   "msg": "Model proposed 12 candidates. Verifying each against Wikipedia / Wikidata…",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:01:26.695Z",
+   "agent": "scout",
+   "msg": "Scanning the App Store in 10 markets for \"pre‑portioned meal kit\", \"recipe subscription\"…",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:02:45.517Z",
+   "agent": "scout",
+   "msg": "4/12 candidates verified on Wikipedia; the rest are labelled \"unverified (model memory)\".",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:02:45.517Z",
+   "agent": "scout",
+   "msg": "Checking whether the 6 closest players have a live app in India…",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:03:18.688Z",
+   "agent": "scout",
+   "msg": "Reconstructing the journey of Gousto, Blue Apron, HelloFresh, Plated…",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:03:27.616Z",
+   "agent": "scout",
+   "msg": "Judging saturation and writing the verdict…",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:03:27.665Z",
+   "agent": "scout",
+   "msg": "groq:gpt-oss-120b rate-limited for 17s, routing to next model",
+   "level": "warn"
+  },
+  {
+   "t": "2026-12-17T11:03:29.013Z",
+   "agent": "system",
+   "msg": "precedents finished in 125.3s",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:08:42.417Z",
+   "agent": "scout",
+   "msg": "Abstracting the business model and listing candidate precedents worldwide…",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:08:42.421Z",
+   "agent": "scout",
+   "msg": "Model proposed 12 candidates. Verifying each against Wikipedia / Wikidata…",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:08:42.421Z",
+   "agent": "scout",
+   "msg": "Scanning the App Store in 10 markets for \"pre‑portioned meal kit\", \"recipe subscription\"…",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:08:43.188Z",
+   "agent": "scout",
+   "msg": "4/12 candidates verified on Wikipedia; the rest are labelled \"unverified (model memory)\".",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:08:43.188Z",
+   "agent": "scout",
+   "msg": "Checking whether the 6 closest players have a live app in India…",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:08:43.211Z",
+   "agent": "scout",
+   "msg": "Reconstructing the journey of Gousto, Blue Apron, HelloFresh, Plated…",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:08:43.232Z",
+   "agent": "scout",
+   "msg": "Judging saturation and writing the verdict…",
+   "level": "info"
+  },
+  {
+   "t": "2026-12-17T11:08:44.871Z",
+   "agent": "scout",
+   "msg": "scout.verdict: output rejected (You stated that Blue Apron, HelloFresh operate(s) in India, but code verified NO presence there (an app listed in the st), asking model to repair",
+   "level": "warn"
+  },
+  {
+   "t": "2026-12-17T11:08:46.155Z",
+   "agent": "system",
+   "msg": "precedents finished in 3.7s",
+   "level": "info"
+  }
+ ]
+}

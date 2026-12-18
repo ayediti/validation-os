@@ -75,6 +75,7 @@ test('full validation run', { timeout: 300000 }, async () => {
   assert.notEqual(pr.verdict, 'novel_unproven', 'guardrail must correct a "novel" verdict when HelloFresh is in France');
   assert.ok(pr.verdictCorrected);
   assert.ok(pr.markets.length >= 2);
+  assert.ok(pr.localGap?.answer && pr.localGap.reasons.length, '"why not here yet" must be stored');
 
   // Checkpoint 0 is enforced
   assert.equal((await api(`/api/projects/${p0.id}/precedents/acknowledge`, 'POST', {})).status, 400);

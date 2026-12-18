@@ -73,7 +73,7 @@ export async function list() {
   for (const f of files) {
     try {
       const p = JSON.parse(await fs.readFile(path.join(DIR, f), 'utf8'));
-      out.push({ id: p.id, pitch: p.idea?.pitch, stage: p.stage, updatedAt: p.updatedAt, verdict: p.precedents?.verdict ?? null });
+      out.push({ id: p.id, pitch: p.idea?.pitch, stage: p.stage, updatedAt: p.updatedAt, verdict: p.precedents?.verdict ?? null, owner: p.owner ?? null, example: Boolean(p.example) });
     } catch { /* skip corrupt */ }
   }
   return out.sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''));

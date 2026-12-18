@@ -1,0 +1,18 @@
+# One-click deploy on Render's free plan: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: validation-os
+    runtime: node
+    plan: free
+    buildCommand: echo "no dependencies to install"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: PUBLIC_DEMO
+        value: "1"
+      - key: GROQ_API_KEY
+        sync: false   # paste your free key in the Render dashboard; never commit it
+      - key: GEMINI_API_KEY
+        sync: false   # optional free backup provider

@@ -64,6 +64,10 @@ function buildProviders() {
 export const config = {
   port: Number(env('PORT', '3000')),
   dataDir: env('DATA_DIR', './data'),
+  // Public demo mode (hosted link): each browser sees only its own projects, shared examples are
+  // read-only, and agent runs are capped per visitor per day so one person cannot drain the free quota.
+  publicDemo: env('PUBLIC_DEMO', '') === '1',
+  runsPerVisitorPerDay: Number(env('RUNS_PER_VISITOR_PER_DAY', '8')),
   userAgent: 'ValidationOS/0.1 (open-source founder research tool)',
   providers: buildProviders(),
   appStoreCountries: env('APPSTORE_COUNTRIES', 'us,gb,fr,de,in,br,id,ng,jp,mx')

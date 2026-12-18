@@ -24,10 +24,19 @@ const country = (cc) => S.health?.countries?.[cc] ?? (cc ? cc.toUpperCase() : 'n
 const pretty = (s) => String(s ?? '').replace(/_/g, ' ');
 const host = (u) => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return ''; } };
 
+// A random id per browser: on the hosted demo, you only see your own projects.
+const VISITOR = (() => {
+  try {
+    let v = localStorage.getItem('vos-visitor');
+    if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('vos-visitor', v); }
+    return v;
+  } catch { return ''; }
+})();
+
 async function api(path, opts = {}) {
   const res = await fetch(path, {
     method: opts.method ?? 'GET',
-    headers: opts.body ? { 'Content-Type': 'application/json' } : {},
+    headers: { ...(opts.body ? { 'Content-Type': 'application/json' } : {}), 'x-visitor': VISITOR },
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
   const data = res.headers.get('content-type')?.includes('json') ? await res.json() : await res.text();
@@ -206,6 +215,7 @@ function render() {
     : v === 'evidence' ? viewEvidence()
     : v === 'decision' ? viewDecision()
     : '';
+  if (S.project?.example && v !== 'home' && v !== 'idea') main.insertAdjacentHTML('afterbegin', '<div class="example-banner"><span>Example project · read-only</span><a class="btn btn-primary btn-sm" href="#/new">Check your own idea →</a></div>');
   main.querySelectorAll('.a-stmt').forEach((t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; });
 }
 
@@ -256,7 +266,7 @@ function viewHome() {
     <div class="section-head"><h3>Your ideas</h3>${S.projects.length ? `<span class="muted">${S.projects.length}</span>` : ''}</div>
     ${S.projects.length ? `<ul class="project-list">${S.projects.map((p) => `
       <li><a href="#/p/${p.id}/${p.stage === 'decision' ? 'decision' : p.stage}" style="flex:1">${esc(p.pitch)}</a>
-      ${p.verdict ? verdictChip(p.verdict) : ''}</li>`).join('')}</ul>` : '<p class="muted" style="margin-top:8px">None yet. <a href="#/new">Check your first idea →</a></p>'}
+      ${p.example ? '<span class="chip chip-info">Example</span>' : ''}${p.verdict ? verdictChip(p.verdict) : ''}</li>`).join('')}</ul>` : '<p class="muted" style="margin-top:8px">None yet. <a href="#/new">Check your first idea →</a></p>'}
     ${!prov.length ? `<div class="notice" style="margin-top:12px">Add a free <code>GROQ_API_KEY</code> to <code>.env</code> and restart.</div>` : ''}
   </section>`;
 }
