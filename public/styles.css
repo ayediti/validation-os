@@ -402,3 +402,12 @@ details.plain > summary { cursor: pointer; font-size: 14px; color: var(--ink-2);
 .seg button { border: 0; background: transparent; font: 500 12px var(--sans); color: var(--ink-2); padding: 4px 12px; border-radius: 6px; cursor: pointer; }
 .seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(20,24,40,.12); }
 .save-tag { font-size: 12px; color: #9aa3ba; }
+.adv summary:focus { outline: none; }
+.adv-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; margin: 10px 0 4px; padding: 16px 18px; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 10px; }
+.adv-wide { grid-column: 1 / -1; }
+.adv-q { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--ink-2); }
+.adv-q > span { line-height: 1.4; }
+.adv-q .val { color: var(--ink); white-space: nowrap; }
+.adv-q.adv-wide { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.adv-q select { width: 100%; max-width: 260px; padding: 6px 8px; font-size: 13px; }
+.adv-hint { margin: -6px 0 0; font-size: 12px; color: var(--ink-3); }

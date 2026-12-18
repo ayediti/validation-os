@@ -560,13 +560,18 @@ function assumptionRow(a) {
       ${a.selected ? `<div class="a-kill"><span class="a-kill-l">Drop if</span>
         <input type="text" class="a-kill-in" data-field="killCriterion" value="${esc(a.killCriterion)}" placeholder="${esc(a.suggestedKillCriterion || 'e.g. fewer than 3 of 10 people pay for this today')}" />
       <details class="adv" ${S.openAdjust === a.id ? 'open' : ''}><summary>Adjust</summary>
-        <div class="seg-row"><span class="a-kill-l">Risk</span><div class="seg">${['high', 'medium', 'low'].map((l) => `<button class="${riskLevel(a) === l ? 'on' : ''}" data-action="set-risk" data-level="${l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join('')}</div></div>
-        <div class="a-grid">
-          <label class="field"><span class="field-label">How sure are you now · <span data-out="prior">${a.prior}</span>%</span><input type="range" min="5" max="95" step="5" data-field="prior" value="${a.prior}" /></label>
-          <label class="field"><span class="field-label">Drop below · <span data-out="killThreshold">${a.killThreshold}</span>%</span><input type="range" min="5" max="90" step="5" data-field="killThreshold" value="${a.killThreshold}" /></label>
-          <label class="field"><span class="field-label">Impact · uncertainty (1-5)</span><span class="row" style="gap:6px">
-            <select data-field="impact">${[1, 2, 3, 4, 5].map((n) => `<option ${n === a.impact ? 'selected' : ''}>${n}</option>`).join('')}</select>
-            <select data-field="uncertainty">${[1, 2, 3, 4, 5].map((n) => `<option ${n === a.uncertainty ? 'selected' : ''}>${n}</option>`).join('')}</select></span></label>
+        <div class="adv-body">
+          <div class="adv-q adv-wide"><span>How risky is this assumption for your business?</span>
+            <div class="seg">${['high', 'medium', 'low'].map((l) => `<button class="${riskLevel(a) === l ? 'on' : ''}" data-action="set-risk" data-level="${l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join('')}</div></div>
+          <label class="adv-q"><span>How confident are you <b>today</b> that this is true? <b class="val"><span data-out="prior">${a.prior}</span>%</b></span>
+            <input type="range" min="5" max="95" step="5" data-field="prior" value="${a.prior}" /></label>
+          <label class="adv-q"><span>Count it as disproved if, after the evidence, your confidence ends below <b class="val"><span data-out="killThreshold">${a.killThreshold}</span>%</b></span>
+            <input type="range" min="5" max="90" step="5" data-field="killThreshold" value="${a.killThreshold}" /></label>
+          <p class="adv-hint adv-wide">Each piece of evidence you accept in the next step moves your confidence up or down from where you start today.</p>
+          <label class="adv-q"><span>If this turns out to be false, how much does it hurt?</span>
+            <select data-field="impact">${[[1, 'Barely matters'], [2, 'A little'], [3, 'Noticeably'], [4, 'Badly'], [5, 'It kills the business']].map(([n, t]) => `<option value="${n}" ${n === a.impact ? 'selected' : ''}>${n} · ${t}</option>`).join('')}</select></label>
+          <label class="adv-q"><span>How much do you already know about it?</span>
+            <select data-field="uncertainty">${[[1, 'I know it is true'], [2, 'Fairly sure'], [3, 'Some signals'], [4, 'Mostly guessing'], [5, 'No idea']].map(([n, t]) => `<option value="${n}" ${n === a.uncertainty ? 'selected' : ''}>${n} · ${t}</option>`).join('')}</select></label>
         </div>
       </details></div>` : ''}
     </div>
@@ -582,7 +587,7 @@ function confBar(a, c) {
     <span class="prior" style="left:${pos(c.prior)}" title="Your prior: ${c.prior}%"></span>
     ${c.ifAllPendingAccepted !== c.value ? `<span class="preview" style="left:${pos(c.ifAllPendingAccepted)}" title="If you accepted everything pending: ${c.ifAllPendingAccepted}%"></span>` : ''}
     <span class="now" style="left:${pos(c.value)}" title="Now: ${c.value}%"></span></div>
-  <div class="conf-legend"><span>◌ prior ${c.prior}%</span><span>● now ${c.value}%</span>${c.ifAllPendingAccepted !== c.value ? `<span style="color:var(--accent)">◌ if all pending accepted: ${c.ifAllPendingAccepted}%</span>` : ''}<span style="color:var(--red)">| kill line ${a.killThreshold}%</span></div>`;
+  <div class="conf-legend"><span>◌ where you started: ${c.prior}%</span><span>● your confidence now: ${c.value}%</span>${c.ifAllPendingAccepted !== c.value ? `<span style="color:var(--accent)">◌ if all pending accepted: ${c.ifAllPendingAccepted}%</span>` : ''}<span style="color:var(--red)">| disproved below ${a.killThreshold}%</span></div>`;
 }
 
 function viewEvidence() {
