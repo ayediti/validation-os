@@ -411,3 +411,5 @@ details.plain > summary { cursor: pointer; font-size: 14px; color: var(--ink-2);
 .adv-q.adv-wide { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .adv-q select { width: 100%; max-width: 260px; padding: 6px 8px; font-size: 13px; }
 .adv-hint { margin: -6px 0 0; font-size: 12px; color: var(--ink-3); }
+.adv-body.compact { gap: 12px 32px; padding: 12px 16px; }
+.adv-body.compact .adv-q > span > span[title] { cursor: help; border-bottom: 1px dotted var(--ink-3); }

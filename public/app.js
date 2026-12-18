@@ -552,6 +552,24 @@ function assumptionBar() {
     <button class="btn btn-primary" data-action="run-research">${p.research ? 'Collect again' : 'Collect evidence'} →</button>`;
 }
 
+function adjustBody(a) {
+  const full = S.explainId === a.id;
+  const q = (long, short) => (full ? long : `<span title="${esc(long.replace(/<[^>]+>/g, ''))}">${short}</span>`);
+  return `<div class="adv-body ${full ? '' : 'compact'}">
+    <div class="adv-q adv-wide"><span>${q('How risky is this assumption for your business?', 'Risk')}</span>
+      <div class="seg">${['high', 'medium', 'low'].map((l) => `<button class="${riskLevel(a) === l ? 'on' : ''}" data-action="set-risk" data-level="${l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join('')}</div></div>
+    <label class="adv-q"><span>${q('How confident are you <b>today</b> that this is true?', 'Confidence today')} <b class="val"><span data-out="prior">${a.prior}</span>%</b></span>
+      <input type="range" min="5" max="95" step="5" data-field="prior" value="${a.prior}" /></label>
+    <label class="adv-q"><span>${q('Count it as disproved if, after the evidence, your confidence ends below', 'Disproved below')} <b class="val"><span data-out="killThreshold">${a.killThreshold}</span>%</b></span>
+      <input type="range" min="5" max="90" step="5" data-field="killThreshold" value="${a.killThreshold}" /></label>
+    ${full ? '<p class="adv-hint adv-wide">Each piece of evidence you accept in the next step moves your confidence up or down from where you start today.</p>' : ''}
+    <label class="adv-q"><span>${q('If this turns out to be false, how much does it hurt?', 'Impact if false')}</span>
+      <select data-field="impact">${[[1, 'Barely matters'], [2, 'A little'], [3, 'Noticeably'], [4, 'Badly'], [5, 'It kills the business']].map(([n, t]) => `<option value="${n}" ${n === a.impact ? 'selected' : ''}>${n} · ${t}</option>`).join('')}</select></label>
+    <label class="adv-q"><span>${q('How much do you already know about it?', 'What you know')}</span>
+      <select data-field="uncertainty">${[[1, 'I know it is true'], [2, 'Fairly sure'], [3, 'Some signals'], [4, 'Mostly guessing'], [5, 'No idea']].map(([n, t]) => `<option value="${n}" ${n === a.uncertainty ? 'selected' : ''}>${n} · ${t}</option>`).join('')}</select></label>
+  </div>`;
+}
+
 function assumptionRow(a) {
   return `<div class="a-item ${a.selected ? 'selected' : ''} ${needsKill(a) ? 'needs' : ''}" data-aid="${esc(a.id)}">
     <input type="checkbox" data-field="selected" ${a.selected ? 'checked' : ''} aria-label="Test this" />
@@ -559,20 +577,7 @@ function assumptionRow(a) {
       <textarea class="a-stmt" data-field="statement" rows="1">${esc(a.statement)}</textarea>
       ${a.selected ? `<div class="a-kill"><span class="a-kill-l">Drop if</span>
         <input type="text" class="a-kill-in" data-field="killCriterion" value="${esc(a.killCriterion)}" placeholder="${esc(a.suggestedKillCriterion || 'e.g. fewer than 3 of 10 people pay for this today')}" />
-      <details class="adv" ${S.openAdjust === a.id ? 'open' : ''}><summary>Adjust</summary>
-        <div class="adv-body">
-          <div class="adv-q adv-wide"><span>How risky is this assumption for your business?</span>
-            <div class="seg">${['high', 'medium', 'low'].map((l) => `<button class="${riskLevel(a) === l ? 'on' : ''}" data-action="set-risk" data-level="${l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join('')}</div></div>
-          <label class="adv-q"><span>How confident are you <b>today</b> that this is true? <b class="val"><span data-out="prior">${a.prior}</span>%</b></span>
-            <input type="range" min="5" max="95" step="5" data-field="prior" value="${a.prior}" /></label>
-          <label class="adv-q"><span>Count it as disproved if, after the evidence, your confidence ends below <b class="val"><span data-out="killThreshold">${a.killThreshold}</span>%</b></span>
-            <input type="range" min="5" max="90" step="5" data-field="killThreshold" value="${a.killThreshold}" /></label>
-          <p class="adv-hint adv-wide">Each piece of evidence you accept in the next step moves your confidence up or down from where you start today.</p>
-          <label class="adv-q"><span>If this turns out to be false, how much does it hurt?</span>
-            <select data-field="impact">${[[1, 'Barely matters'], [2, 'A little'], [3, 'Noticeably'], [4, 'Badly'], [5, 'It kills the business']].map(([n, t]) => `<option value="${n}" ${n === a.impact ? 'selected' : ''}>${n} · ${t}</option>`).join('')}</select></label>
-          <label class="adv-q"><span>How much do you already know about it?</span>
-            <select data-field="uncertainty">${[[1, 'I know it is true'], [2, 'Fairly sure'], [3, 'Some signals'], [4, 'Mostly guessing'], [5, 'No idea']].map(([n, t]) => `<option value="${n}" ${n === a.uncertainty ? 'selected' : ''}>${n} · ${t}</option>`).join('')}</select></label>
-        </div>
+      <details class="adv" data-adv="${esc(a.id)}" ${S.openAdj?.has(a.id) ? 'open' : ''}><summary>Adjust</summary>${adjustBody(a)}
       </details></div>` : ''}
     </div>
     <div class="a-meta"><button class="a-del" data-action="del-assumption" title="Remove" aria-label="Remove">✕</button></div>
@@ -789,6 +794,8 @@ main.addEventListener('click', async (ev) => {
     }
     case 'del-assumption': {
       S.draft = draft().filter((a) => a.id !== aRow.dataset.aid);
+      S.openAdj?.delete(aRow.dataset.aid);
+      if (S.explainId === aRow.dataset.aid) S.explainId = [...(S.openAdj ?? [])][0] ?? null;
       render();
       await saveAssumptions();
       break;
@@ -819,7 +826,7 @@ main.addEventListener('click', async (ev) => {
     case 'set-risk': {
       const a = draft().find((x) => x.id === aRow.dataset.aid);
       [a.impact, a.uncertainty] = RISK_LEVELS[t.dataset.level];
-      S.openAdjust = a.id;
+      (S.openAdj ??= new Set()).add(a.id);
       render();
       scheduleSave();
       break;
@@ -862,6 +869,20 @@ main.addEventListener('click', async (ev) => {
   }
 });
 
+// Adjust panels: remember which are open; explain once, in the first one opened.
+main.addEventListener('toggle', (ev) => {
+  const d = ev.target;
+  if (!d.matches?.('details.adv')) return;
+  const id = d.dataset.adv;
+  S.openAdj ??= new Set();
+  if (!d.open) { S.openAdj.delete(id); return; }
+  if (S.openAdj.has(id)) return;
+  S.openAdj.add(id);
+  if (!S.explainId || !draft().some((x) => x.id === S.explainId)) S.explainId = id;
+  const body = d.querySelector('.adv-body');
+  if (body) body.outerHTML = adjustBody(draft().find((x) => x.id === id));
+}, true);
+
 // Inline edits on assumptions (no re-render while typing)
 main.addEventListener('input', (ev) => {
   const el = ev.target;
@@ -897,7 +918,7 @@ main.addEventListener('change', async (ev) => {
       if (a.selected && !(a.killCriterion ?? '').trim() && a.suggestedKillCriterion) a.killCriterion = a.suggestedKillCriterion;
     }
     if (f === 'category') a.category = el.value;
-    if (['impact', 'uncertainty'].includes(f)) { a[f] = Number(el.value); S.openAdjust = a.id; }
+    if (['impact', 'uncertainty'].includes(f)) { a[f] = Number(el.value); (S.openAdj ??= new Set()).add(a.id); }
     if (['selected', 'category', 'impact', 'uncertainty'].includes(f)) {
       render();
       scheduleSave();
