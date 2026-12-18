@@ -10,8 +10,8 @@ Has your idea been done, why hasn't it worked in your market yet, and should you
 
 ## Links
 
-- **Live demo (free test access):** [Render URL]. Open the example project ("A subscription that delivers pre-portioned ingredients…") to see a finished run without waiting.
-- **Public repo:** [GitHub URL]
+- **Live demo (free test access):** https://validation-os-do3d.onrender.com (the first load can take ~50 s while the free server wakes up). Open the example project ("A subscription that delivers pre-portioned ingredients…") to see a finished run without waiting.
+- **Public repo:** https://github.com/ayediti/validation-os
 - **Demo video (≤ 3 min):** [YouTube / Loom URL]
 - **Architecture diagram:** `docs/architecture.png` in the repo (also upload it to the Devpost image gallery)
 
@@ -84,12 +84,12 @@ The README in the repo contains the full **AI Disclosure Statement**, **Time-Sav
 
 ## Demo video script (≤ 3:00)
 
-Record your screen with the live demo. Use the example project for steps 2–4, so you don't wait on the AI. Speak slowly; the timings leave room.
+Record on your local app (http://localhost:3000) with your "hellofresh in india" project: it already has steps 2–4 done, so you don't wait on the AI. The hosted example only covers step 2. Speak slowly; the timings leave room.
 
 | Time | On screen | Say |
 |---|---|---|
 | 0:00–0:15 | Home page | "Most founders either build something that already exists, or copy something that worked abroad without asking why nobody has done it locally. Validation OS answers both, with sources, and leaves the decision to you." |
-| 0:15–0:30 | Click "Check an idea", show the idea form, then open the example project | "You describe your idea and market. Here's a finished run: a meal-kit subscription for India." |
+| 0:15–0:30 | Click "Check an idea", show the idea form, then open your finished project | "You describe your idea and market. Here's a finished run: a meal-kit subscription for India." |
 | 0:30–1:05 | Step 2: the three answers, then the dark "What has held it back" block | "Done elsewhere? Yes, HelloFresh and Blue Apron. Done in India? Not verified. Note that HelloFresh's app is *listed* in India, but code checked its traction and it isn't operating there. Then the real question: why hasn't it worked here? A part-time cook costs about the same as the subscription. That one fact matters more than any competitor list." |
 | 1:05–1:20 | Scroll to the closest match's history and "Worked elsewhere" | "Every event in this history is checked against Wikipedia or Wikidata. If the model invents one, it's dropped." |
 | 1:20–1:30 | The "Your turn" checkpoint | "Because rivals exist, you must write how you'll win, and an investor-style agent pushes back." |
@@ -102,6 +102,7 @@ Record your screen with the live demo. Use the example project for steps 2–4, 
 
 - [ ] Team of 2–4 registered on Devpost (add your teammates)
 - [ ] Groq key rotated (the old one was pasted in a chat), and the new key set only in Render's settings
-- [ ] Repo public, live demo link and video link added to the README and Devpost
+- [x] Repo public and live demo link added
+- [ ] Video link added to the README and Devpost
 - [ ] Architecture image uploaded to the Devpost gallery
 - [ ] Submitted with time to spare before the deadline
