@@ -542,6 +542,13 @@ function assumptionRow(a) {
         <input type="text" class="a-kill-in" data-field="killCriterion" value="${esc(a.killCriterion)}" placeholder="${esc(a.suggestedKillCriterion || 'e.g. fewer than 3 of 10 people pay for this today')}" />
       <details class="adv" ${S.openAdjust === a.id ? 'open' : ''}><summary>Adjust</summary>
         <div class="seg-row"><span class="a-kill-l">Risk</span><div class="seg">${['high', 'medium', 'low'].map((l) => `<button class="${riskLevel(a) === l ? 'on' : ''}" data-action="set-risk" data-level="${l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join('')}</div></div>
+        <div class="a-grid">
+          <label class="field"><span class="field-label">How sure are you now · <span data-out="prior">${a.prior}</span>%</span><input type="range" min="5" max="95" step="5" data-field="prior" value="${a.prior}" /></label>
+          <label class="field"><span class="field-label">Drop below · <span data-out="killThreshold">${a.killThreshold}</span>%</span><input type="range" min="5" max="90" step="5" data-field="killThreshold" value="${a.killThreshold}" /></label>
+          <label class="field"><span class="field-label">Impact · uncertainty (1-5)</span><span class="row" style="gap:6px">
+            <select data-field="impact">${[1, 2, 3, 4, 5].map((n) => `<option ${n === a.impact ? 'selected' : ''}>${n}</option>`).join('')}</select>
+            <select data-field="uncertainty">${[1, 2, 3, 4, 5].map((n) => `<option ${n === a.uncertainty ? 'selected' : ''}>${n}</option>`).join('')}</select></span></label>
+        </div>
       </details></div>` : ''}
     </div>
     <div class="a-meta"><button class="a-del" data-action="del-assumption" title="Remove" aria-label="Remove">✕</button></div>
@@ -866,7 +873,7 @@ main.addEventListener('change', async (ev) => {
       if (a.selected && !(a.killCriterion ?? '').trim() && a.suggestedKillCriterion) a.killCriterion = a.suggestedKillCriterion;
     }
     if (f === 'category') a.category = el.value;
-    if (['impact', 'uncertainty'].includes(f)) a[f] = Number(el.value);
+    if (['impact', 'uncertainty'].includes(f)) { a[f] = Number(el.value); S.openAdjust = a.id; }
     if (['selected', 'category', 'impact', 'uncertainty'].includes(f)) {
       render();
       scheduleSave();
