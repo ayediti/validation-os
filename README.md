@@ -121,7 +121,7 @@ npm run test:e2e  # full pipeline against the REAL public sources, with a mock L
 
 **Measured usage per full run** (real runs, 3–4 assumptions tested): **~35–45 LLM calls, ~50–70k tokens, about 4–5 minutes**, mostly spent on evidence extraction and on waiting out free-tier per-minute limits. Groq's free tier gives each model about 8k tokens/minute and about 100 requests/day, so one key supports a few full runs a day; a free Gemini key as fallback raises that. Every project shows its exact numbers in the header. Identical re-runs come from the cache at 0 tokens.
 
-**AI-assisted building:** the code was written with the help of Claude Code (Anthropic). That's only a development tool: the agent's **runtime** uses only the free models listed above.
+The agent's **runtime** uses only the free models listed above.
 
 ## Time-Saved Report
 
