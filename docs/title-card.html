@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Validation OS title card</title>
+<style>
+  html, body { margin: 0; }
+  body { width: 1500px; height: 1000px; background: #1b2a21; position: relative; overflow: hidden;
+         font-family: "Segoe UI", Inter, system-ui, sans-serif; color: #f2efe6; }
+  .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 18px; background: #b9412f; }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .mark { display: flex; align-items: center; gap: 34px; }
+  .word { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 122px; letter-spacing: -2px; line-height: 1; }
+  .word .a { color: #b9412f; }
+  .word .b { color: #f2efe6; }
+  .sub { font-family: Georgia, "Times New Roman", serif; font-size: 40px; margin-top: 64px; color: #f2efe6; }
+  .tags { margin-top: 30px; font-size: 24px; color: #e38d78; letter-spacing: .3px; }
+  .tags i { font-style: normal; margin: 0 16px; opacity: .8; }
+</style></head><body>
+<div class="stripe"></div>
+<div class="center">
+  <div class="mark">
+    <!-- Original mark: a lens inspecting an idea; the red check is "verified"; thin rays are sources -->
+    <svg width="250" height="250" viewBox="0 0 270 270" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#f2efe6" stroke-width="3" opacity=".9">
+        <path d="M118 22v22M62 40l13 17M174 40l-13 17M30 92l20 7M206 92l-20 7"/>
+        <circle cx="118" cy="22" r="5" /><circle cx="62" cy="40" r="5"/><circle cx="174" cy="40" r="5"/><circle cx="30" cy="92" r="5"/><circle cx="206" cy="92" r="5"/>
+      </g>
+      <circle cx="118" cy="128" r="70" stroke="#f2efe6" stroke-width="9"/>
+      <circle cx="118" cy="128" r="56" stroke="#f2efe6" stroke-width="2" opacity=".45"/>
+      <path d="M168 178l62 62" stroke="#f2efe6" stroke-width="20"/>
+      <path d="M168 178l62 62" stroke="#1b2a21" stroke-width="6"/>
+      <path d="M88 130l22 22 40-46" stroke="#b9412f" stroke-width="13"/>
+    </svg>
+    <div class="word"><span class="a">Validation</span><span class="b">OS</span></div>
+  </div>
+  <div class="sub">Has your idea been done? Should you build it?</div>
+  <div class="tags">HETIC 2026<i>·</i>AI Agents for Founders<i>·</i>Free &amp; open models</div>
+</div>
+</body></html>
