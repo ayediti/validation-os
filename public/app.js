@@ -141,7 +141,7 @@ async function refresh() {
 }
 function onJobDone(step) {
   if (step === 'precedents') toast('Done. Start with the answers at the top.');
-  if (step === 'assumptions') { if (S.view !== 'assumptions') go('assumptions'); toast('Pick the riskiest and set kill rules.'); }
+  if (step === 'assumptions') { if (S.view !== 'assumptions') go('assumptions'); toast('Tick the riskiest and say when you would drop each.'); }
   if (step === 'research') { if (S.view !== 'evidence') go('evidence'); toast('Evidence ready. Only what you accept counts.'); }
   if (step === 'decision') { S.editingDecision = false; render(); toast('Memo ready.'); }
 }
@@ -205,6 +205,7 @@ function render() {
     : v === 'evidence' ? viewEvidence()
     : v === 'decision' ? viewDecision()
     : '';
+  main.querySelectorAll('.a-stmt').forEach((t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; });
 }
 
 function runningPanel(step, title) {
@@ -464,7 +465,12 @@ function viewPrecedents() {
 
 // ------------------------------------------------------------ ASSUMPTIONS
 function draft() {
-  if (!S.draft) S.draft = structuredClone(S.project.assumptions);
+  if (!S.draft) {
+    S.draft = structuredClone(S.project.assumptions);
+    let filled = false;
+    for (const a of S.draft) if (a.selected && !(a.killCriterion ?? '').trim() && a.suggestedKillCriterion) { a.killCriterion = a.suggestedKillCriterion; filled = true; }
+    if (filled) scheduleSave();
+  }
   return S.draft;
 }
 function scheduleSave() {
@@ -484,72 +490,69 @@ async function saveAssumptions() {
   }
 }
 
+const riskOf = (a) => { const r = (a.impact ?? 3) * (a.uncertainty ?? 3); return r >= 16 ? ['High risk', 'chip-bad'] : r >= 9 ? ['Medium risk', 'chip-warn'] : ['Low risk', 'chip-quiet']; };
+const needsKill = (a) => a.selected && (a.killCriterion ?? '').trim().length < 8;
+
 function viewAssumptions() {
   const p = S.project;
   const head = `<div class="page-head"><div class="eyebrow">Step 3</div><h1>What must be true?</h1>
-    <p>Pick up to 5. Set the kill rule <b>before</b> you see evidence.</p></div>`;
+    <p>Tick the riskiest (up to 5). For each, say when you'd drop it.</p></div>`;
   const running = runningPanel('assumptions', 'Listing what must be true…');
   if (!p.assumptions.length) {
-    return head + (running || `<div class="card empty"><p>No assumptions yet.</p><button class="btn btn-primary" data-action="run-assumptions">Map my assumptions</button></div>`);
+    return head + (running || `<div class="card empty"><p>Nothing listed yet.</p><button class="btn btn-primary" data-action="run-assumptions">List my assumptions</button></div>`);
   }
   const list = draft();
-  const sel = list.filter((a) => a.selected);
-  const missingKill = sel.filter((a) => (a.killCriterion ?? '').trim().length < 8).length;
-  const matrix = `<div class="risk-matrix" aria-label="Risk matrix: impact vs uncertainty">
-    <span class="axis-y">↑ impact</span><span class="axis-x">uncertainty →</span><span class="zone">test first</span>
-    ${list.map((a, i) => `<span class="risk-dot ${a.selected ? 'sel' : ''}" title="${esc(a.statement)}" style="left:${8 + ((a.uncertainty - 1) / 4) * 84 + (i % 3) * 2}%;top:${92 - ((a.impact - 1) / 4) * 84 - (i % 2) * 2}%">${i + 1}</span>`).join('')}
-  </div>`;
-  return head + running + `
-  <div class="grid-2" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start">
-    <div class="card"><h3>Selected: ${sel.length}/5</h3>
-      ${missingKill ? `<div class="notice" style="margin-top:8px">${missingKill} selected assumption(s) still need a kill criterion.</div>` : ''}
-      <div class="row" style="margin-top:12px"><button class="btn btn-primary" data-action="run-research" ${!sel.length || missingKill || sel.length > 5 ? 'disabled' : ''}>Collect evidence for ${sel.length} assumption(s) →</button>
-      <button class="btn btn-ghost btn-sm" data-action="add-assumption">+ Add my own</button>
-      <button class="btn btn-ghost btn-sm" data-action="run-assumptions" title="Regenerate (replaces the list)">↻ Regenerate</button></div>
-    </div>
-    <div>${matrix}</div>
-  </div>
-  ${runningPanel('research', 'Searching and checking quotes…')}
-  <section class="section">${list.map((a, i) => assumptionRow(a, i)).join('')}</section>
-  ${interviewsSection()}`;
-}
-
-function assumptionRow(a, i) {
-  return `<div class="a-row ${a.selected ? 'selected' : ''}" data-aid="${esc(a.id)}">
-    <div><input type="checkbox" data-field="selected" ${a.selected ? 'checked' : ''} aria-label="Select for testing" /><div class="muted" style="font-size:12px;text-align:center;margin-top:4px">${i + 1}</div></div>
-    <div>
-      <textarea data-field="statement" rows="2" style="min-height:0;font-weight:600">${esc(a.statement)}</textarea>
-      <div class="row" style="margin-top:6px;font-size:13px">
-        <select data-field="category" style="width:auto;padding:4px 8px">${['desirability', 'viability', 'feasibility', 'differentiation'].map((c) => `<option ${c === a.category ? 'selected' : ''}>${c}</option>`).join('')}</select>
-        <label class="row" style="gap:4px">impact <select data-field="impact" style="width:auto;padding:4px 8px">${[1, 2, 3, 4, 5].map((n) => `<option ${n === a.impact ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-        <label class="row" style="gap:4px">uncertainty <select data-field="uncertainty" style="width:auto;padding:4px 8px">${[1, 2, 3, 4, 5].map((n) => `<option ${n === a.uncertainty ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-        ${a.fromPrecedent ? `<span class="chip chip-info">from ${esc(a.fromPrecedent)}</span>` : ''}
-        ${a.origin === 'founder' ? '<span class="chip">yours</span>' : a.edited ? '<span class="chip">edited</span>' : ''}
-        <span class="spacer"></span><button class="btn-link" data-action="del-assumption" style="font-size:13px;color:var(--ink-3)">remove</button>
-      </div>
-      ${a.whyRisky ? `<p class="muted" style="font-size:13px;margin:6px 0 0">${esc(a.whyRisky)}</p>` : ''}
-      ${a.selected ? `<div class="a-grid">
-        <label class="field"><span class="field-label">I drop this if… *</span>
-          <input type="text" data-field="killCriterion" value="${esc(a.killCriterion)}" placeholder="${esc(a.suggestedKillCriterion)}" />
-          ${a.suggestedKillCriterion && !a.killCriterion ? `<span class="field-hint">Suggestion: ${esc(a.suggestedKillCriterion)} <button class="btn-link" data-action="use-suggestion" style="font-size:12px">use it</button></span>` : ''}</label>
-        <label class="field"><span class="field-label">Your prior: <span data-out="prior">${a.prior}</span>%</span><input type="range" min="5" max="95" step="5" data-field="prior" value="${a.prior}" />
-          </label>
-        <label class="field"><span class="field-label">Kill line: <span data-out="killThreshold">${a.killThreshold}</span>%</span><input type="range" min="5" max="90" step="5" data-field="killThreshold" value="${a.killThreshold}" />
-          </label>
-      </div>` : ''}
-    </div>
-  </div>`;
-}
-
-function interviewsSection() {
+  // Riskiest first: that's what the founder should look at.
+  const sorted = list.map((a, i) => [a, i]).sort((x, y) => (y[0].impact * y[0].uncertainty) - (x[0].impact * x[0].uncertainty) || x[1] - y[1]);
   const ivs = S.project.interviews ?? [];
-  return `<section class="section card">
-    <div class="section-head"><h2>Interviews (optional)</h2><span class="muted">${ivs.length} added</span></div>
-    ${ivs.map((iv) => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line-2)"><b>${esc(iv.title)}</b><span class="muted">${fmt(iv.text.length)} chars</span><span class="spacer"></span><button class="btn-link" data-action="del-interview" data-iv="${esc(iv.id)}" style="color:var(--ink-3)">remove</button></div>`).join('')}
-    <div class="grid-2" style="grid-template-columns:1fr 3fr;margin-top:10px"><input type="text" id="ivTitle" placeholder="e.g. Marie, café owner" />
-      <textarea id="ivText" rows="3" placeholder="Q: …&#10;A: …"></textarea></div>
-    <div class="row" style="margin-top:8px"><button class="btn btn-ghost btn-sm" data-action="add-interview">Add interview</button></div>
-  </section>`;
+  return head + running + runningPanel('research', 'Searching and checking quotes…') + `
+  <section class="a-list">${sorted.map(([a]) => assumptionRow(a)).join('')}</section>
+  <div class="row" style="margin-top:10px;gap:16px">
+    <button class="btn-link" data-action="add-assumption">+ Add my own</button>
+    <button class="btn-link" data-action="run-assumptions" style="color:var(--ink-3)">↻ Regenerate list</button>
+  </div>
+  <details class="more section"><summary>Interview notes <span class="muted">· optional${ivs.length ? ` · ${ivs.length} added` : ''}</span></summary>
+    ${ivs.map((iv) => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line-2)"><b>${esc(iv.title)}</b><span class="spacer"></span><button class="btn-link" data-action="del-interview" data-iv="${esc(iv.id)}" style="color:var(--ink-3)">remove</button></div>`).join('')}
+    <div class="grid-2" style="grid-template-columns:1fr 3fr;margin-top:10px"><input type="text" id="ivTitle" placeholder="Who (e.g. Marie, café owner)" />
+      <textarea id="ivText" rows="3" placeholder="Paste your notes: Q: … A: …"></textarea></div>
+    <div class="row" style="margin-top:8px"><button class="btn btn-ghost btn-sm" data-action="add-interview">Add</button></div>
+  </details>
+  <div class="action-bar" id="aBar">${assumptionBar()}</div>`;
+}
+
+function assumptionBar() {
+  const p = S.project;
+  const sel = draft().filter((a) => a.selected);
+  const missing = sel.filter(needsKill).length;
+  const status = !sel.length ? 'Tick at least one assumption'
+    : missing ? `${sel.length} picked · <b style="color:var(--amber)">${missing} need${missing === 1 ? 's' : ''} a "drop it if"</b>`
+    : `${sel.length} picked · <b style="color:var(--green)">ready</b>`;
+  return `<span>${status}</span><span class="spacer"></span>
+    ${p.research ? '<button class="btn btn-ghost" data-action="goto-evidence">See current evidence</button>' : ''}
+    <button class="btn btn-primary" data-action="run-research">${p.research ? 'Collect again' : 'Collect evidence'} →</button>`;
+}
+
+function assumptionRow(a) {
+  const [risk, riskCls] = riskOf(a);
+  return `<div class="a-item ${a.selected ? 'selected' : ''} ${needsKill(a) ? 'needs' : ''}" data-aid="${esc(a.id)}">
+    <div class="a-main">
+      <input type="checkbox" data-field="selected" ${a.selected ? 'checked' : ''} aria-label="Test this" />
+      <textarea class="a-stmt" data-field="statement" rows="1">${esc(a.statement)}</textarea>
+    </div>
+    <div class="a-side"><span class="chip ${riskCls}" title="Impact ${a.impact}/5 × uncertainty ${a.uncertainty}/5">${risk}</span>
+      <button class="btn-link a-del" data-action="del-assumption" title="Remove">✕</button></div>
+    ${a.selected ? `<div class="a-kill">
+      <label class="field"><span class="field-label">Drop it if…</span>
+        <input type="text" data-field="killCriterion" value="${esc(a.killCriterion)}" placeholder="${esc(a.suggestedKillCriterion || 'e.g. fewer than 3 of 10 people say they pay for this today')}" /></label>
+      <details class="adv"><summary>Fine-tune</summary><div class="a-grid">
+        <label class="field"><span class="field-label">How sure are you now: <span data-out="prior">${a.prior}</span>%</span><input type="range" min="5" max="95" step="5" data-field="prior" value="${a.prior}" /></label>
+        <label class="field"><span class="field-label">Drop below: <span data-out="killThreshold">${a.killThreshold}</span>%</span><input type="range" min="5" max="90" step="5" data-field="killThreshold" value="${a.killThreshold}" /></label>
+        <label class="field"><span class="field-label">Impact / uncertainty</span><span class="row" style="gap:6px">
+          <select data-field="impact">${[1, 2, 3, 4, 5].map((n) => `<option ${n === a.impact ? 'selected' : ''}>${n}</option>`).join('')}</select>
+          <select data-field="uncertainty">${[1, 2, 3, 4, 5].map((n) => `<option ${n === a.uncertainty ? 'selected' : ''}>${n}</option>`).join('')}</select></span></label>
+      </div></details>
+    </div>` : ''}
+  </div>`;
 }
 
 // ------------------------------------------------------------ EVIDENCE
@@ -773,10 +776,22 @@ main.addEventListener('click', async (ev) => {
       scheduleSave();
       break;
     }
-    case 'run-research':
+    case 'run-research': {
+      const sel = draft().filter((x) => x.selected);
+      if (!sel.length) { toast('Tick at least one assumption to test.', true); break; }
+      const bad = sel.find(needsKill);
+      if (bad) {
+        toast('Say when you would drop each ticked assumption.', true);
+        const inp = main.querySelector(`[data-aid="${bad.id}"] input[data-field=killCriterion]`);
+        inp?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        inp?.focus();
+        break;
+      }
       await saveAssumptions();
       runJob(`/api/projects/${id}/run/research`);
       break;
+    }
+    case 'goto-evidence': go('evidence'); break;
     case 'add-interview': {
       const text = $('#ivText').value.trim();
       if (text.length < 50) return toast('Paste at least a few lines of the interview.', true);
@@ -824,6 +839,8 @@ main.addEventListener('input', (ev) => {
     if (!a) return;
     const f = el.dataset.field;
     if (['statement', 'killCriterion'].includes(f)) a[f] = el.value;
+    if (f === 'killCriterion') { row.classList.toggle('needs', needsKill(a)); const bar = $('#aBar'); if (bar) bar.innerHTML = assumptionBar(); }
+    if (f === 'statement') { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
     if (['prior', 'killThreshold'].includes(f)) {
       a[f] = Number(el.value);
       const out = row.querySelector(`[data-out="${f}"]`);
@@ -845,6 +862,7 @@ main.addEventListener('change', async (ev) => {
         return toast('Test at most 5 assumptions at once. Focus beats coverage.', true);
       }
       a.selected = el.checked;
+      if (a.selected && !(a.killCriterion ?? '').trim() && a.suggestedKillCriterion) a.killCriterion = a.suggestedKillCriterion;
     }
     if (f === 'category') a.category = el.value;
     if (['impact', 'uncertainty'].includes(f)) a[f] = Number(el.value);
