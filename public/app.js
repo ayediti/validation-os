@@ -90,6 +90,7 @@ async function route() {
     if (S.view === 'home') S.projects = await api('/api/projects').catch(() => []);
     return render();
   }
+  if (S.draft && unsaved()) await saveAssumptions(); // never lose edits when navigating
   const [, id, view] = m;
   if (S.project?.id !== id) {
     try {
@@ -136,7 +137,7 @@ function closeStream() {
 async function refresh() {
   if (!S.project) return;
   S.project = await api(`/api/projects/${S.project.id}`);
-  S.draft = null;
+  if (!unsaved()) { S.draft = null; S.aOrder = null; }
   render();
 }
 function onJobDone(step) {
@@ -474,21 +475,32 @@ function draft() {
   return S.draft;
 }
 function scheduleSave() {
+  S.editSeq = (S.editSeq ?? 0) + 1;
+  const tag = $('#saveTag'); if (tag) tag.textContent = 'Saving…';
   clearTimeout(S.saveTimer);
-  S.saveTimer = setTimeout(saveAssumptions, 600);
+  S.saveTimer = setTimeout(saveAssumptions, 500);
 }
 async function saveAssumptions() {
   clearTimeout(S.saveTimer);
   if (!S.draft) return;
+  if (S.project.job?.status === 'running') { S.saveTimer = setTimeout(saveAssumptions, 3000); return; } // server is busy: retry, keep edits
+  const seq = S.editSeq ?? 0;
   try {
     const p = await api(`/api/projects/${S.project.id}/assumptions`, { method: 'PUT', body: { assumptions: S.draft } });
     S.project = p;
-    S.draft = structuredClone(p.assumptions); // adopt server ids / sanitised values
+    if ((S.editSeq ?? 0) === seq) {
+      // No edits since this save started: adopt server ids (for rows added by the founder).
+      const byId = new Map(p.assumptions.map((a) => [a.id, a]));
+      if (S.draft.some((a) => !byId.has(a.id))) S.draft = structuredClone(p.assumptions);
+      S.savedSeq = seq;
+    }
     renderShell();
+    const tag = $('#saveTag'); if (tag) tag.textContent = (S.editSeq ?? 0) === seq ? 'Saved' : 'Saving…';
   } catch (e) {
     fail(e);
   }
 }
+const unsaved = () => (S.editSeq ?? 0) !== (S.savedSeq ?? 0);
 
 // Risk = impact × uncertainty. The founder sets it with one simple choice.
 const RISK_LEVELS = { high: [5, 4], medium: [3, 3], low: [2, 2] };
@@ -505,9 +517,16 @@ function viewAssumptions() {
   }
   const list = draft();
   // Riskiest first: that's what the founder should look at.
-  const sorted = list.map((a, i) => [a, i]).sort((x, y) => (y[0].impact * y[0].uncertainty) - (x[0].impact * x[0].uncertainty) || x[1] - y[1]);
+  if (!S.aOrder || S.aOrderFor !== p.id) {
+    S.aOrder = list.map((a, i) => [a, i]).sort((x, y) => (y[0].impact * y[0].uncertainty) - (x[0].impact * x[0].uncertainty) || x[1] - y[1]).map(([a]) => a.id);
+    S.aOrderFor = p.id;
+  }
+  const pos = (a) => { const i = S.aOrder.indexOf(a.id); return i < 0 ? 1e6 + list.indexOf(a) : i; };
+  const sorted = list.map((a) => [a]).sort((x, y) => pos(x[0]) - pos(y[0]));
+  const busy = p.job?.status === 'running';
   const ivs = S.project.interviews ?? [];
   return head + running + runningPanel('research', 'Searching and checking quotes…') + `
+  ${busy ? '<div class="notice" style="margin-bottom:10px">An agent is running. Your edits are kept and saved when it finishes.</div>' : ''}
   <section class="a-list">
     ${sorted.map(([a]) => assumptionRow(a)).join('')}
     <div class="a-foot"><button class="btn-link" data-action="add-assumption">+ Add your own</button><span class="spacer"></span><button class="btn-link" data-action="run-assumptions">↻ Regenerate</button></div>
@@ -528,7 +547,7 @@ function assumptionBar() {
   const status = !sel.length ? 'Tick at least one assumption'
     : missing ? `${sel.length} picked · <b style="color:#ffcf70">${missing} need${missing === 1 ? 's' : ''} a "drop it if"</b>`
     : `${sel.length} picked · <b style="color:#7ee2a8">ready</b>`;
-  return `<span>${status}</span><span class="spacer"></span>
+  return `<span>${status}</span><span class="save-tag" id="saveTag">${unsaved() ? 'Saving…' : 'Saved'}</span><span class="spacer"></span>
     ${p.research ? '<button class="btn btn-ghost" data-action="goto-evidence">See current evidence</button>' : ''}
     <button class="btn btn-primary" data-action="run-research">${p.research ? 'Collect again' : 'Collect evidence'} →</button>`;
 }
