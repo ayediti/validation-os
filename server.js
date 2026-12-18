@@ -168,7 +168,7 @@ route('POST', '/api/projects/:id/differentiation', async ({ params, body }) => {
   const statement = str(body.statement, 1500);
   if (statement.length < 30) throw new ApiError(400, 'Write at least a couple of sentences: why will you win against the players above?');
   return startJob(params.id, 'differentiation', async (p, ctx) => {
-    if (!p.precedents) throw new Error('Run the Precedent Scout first.');
+    if (!p.precedents) throw new Error('Finish step 2 (Been done?) first.');
     const challenge = await challengeDifferentiation(p, statement, ctx);
     p.differentiation = { statement, challenge, testableClaim: challenge.testableClaim, founderResponse: '', acknowledgedAt: null };
   });
@@ -177,7 +177,7 @@ route('POST', '/api/projects/:id/differentiation', async ({ params, body }) => {
 route('POST', '/api/projects/:id/precedents/acknowledge', async ({ params, body }) =>
   mutate(params.id, (p) => {
     assertIdle(p);
-    if (!p.precedents) throw new ApiError(400, 'Run the Precedent Scout first.');
+    if (!p.precedents) throw new ApiError(400, 'Finish step 2 (Been done?) first.');
     const needsDiff = ['already_solved', 'crowded_with_gaps'].includes(p.precedents.verdict);
     if (needsDiff && !p.differentiation?.statement) {
       throw new ApiError(400, 'This market already has players. Write your differentiation and read the challenge before moving on.');
@@ -252,7 +252,7 @@ route('POST', '/api/projects/:id/run/research', async ({ params }) => {
   if (!sel.length) throw new ApiError(400, 'Select at least one assumption to test.');
   if (sel.length > config.limits.maxResearchAssumptions) throw new ApiError(400, `Select at most ${config.limits.maxResearchAssumptions} assumptions. Focus on the riskiest.`);
   const missing = sel.filter((a) => (a.killCriterion ?? '').length < 8);
-  if (missing.length) throw new ApiError(400, `Write a kill criterion for every selected assumption BEFORE seeing evidence (missing for ${missing.length}). This stops you from moving the goalposts later.`);
+  if (missing.length) throw new ApiError(400, `Add a "drop if" rule to every ticked assumption before seeing evidence (missing for ${missing.length}). This stops you from moving the goalposts later.`);
   return startJob(params.id, 'research', async (w, ctx) => {
     const r = await runResearch(w, ctx);
     w.evidence = r.evidence;
@@ -284,7 +284,7 @@ route('POST', '/api/projects/:id/evidence/:eid', async ({ params, body }) =>
 route('POST', '/api/projects/:id/run/decision', async ({ params, body }) => {
   const choice = body.choice;
   const rationale = str(body.rationale, 3000);
-  if (!['go', 'pivot', 'kill'].includes(choice)) throw new ApiError(400, 'Choose GO, PIVOT or KILL.');
+  if (!['go', 'pivot', 'kill'].includes(choice)) throw new ApiError(400, 'Choose GO, PIVOT or STOP.');
   if (rationale.length < 40) throw new ApiError(400, 'Explain your decision in your own words (at least a few sentences). The agent will not write it for you.');
   return startJob(params.id, 'decision', async (p, ctx) => {
     p.decision = await runDecision(p, { choice, rationale }, ctx);

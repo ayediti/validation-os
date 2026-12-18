@@ -50,7 +50,7 @@ const fail = (e) => toast(e.message ?? String(e), true);
 const STEPS = [
   { key: 'idea', label: 'Idea', sub: 'In plain words' },
   { key: 'precedents', label: 'Been done?', sub: 'Where, and why not here', human: 'You: defend your edge' },
-  { key: 'assumptions', label: 'What must be true', sub: 'Pick the risky ones', human: 'You: set kill rules' },
+  { key: 'assumptions', label: 'What must be true', sub: 'Pick the risky ones', human: 'You: set drop rules' },
   { key: 'evidence', label: 'Evidence', sub: 'Quotes, checked', human: 'You: judge each one' },
   { key: 'decision', label: 'Decision', sub: 'Your call', human: 'You decide' },
 ];
@@ -225,7 +225,7 @@ function viewHome() {
     ['Who did it, where', 'Closest companies worldwide, with dated journeys.'],
     ['The local catch', 'Why it hasn’t taken off in your market.'],
     ['Quotes, checked', 'Evidence for and against. Fake quotes removed.'],
-    ['Your call', 'Kill rules set before you see evidence.'],
+    ['Your call', 'You set the rules before you see evidence.'],
   ];
   return `
   <section class="hero">
@@ -598,13 +598,13 @@ function confBar(a, c) {
 function viewEvidence() {
   const p = S.project;
   const head = `<div class="page-head"><div class="eyebrow">Step 4</div><h1>Judge the evidence</h1>
-    <p>Every quote is checked word for word against its source. Only what you accept counts.</p></div>`;
+    <p>Quotes from public discussions, each checked word for word against its source. Only what you count moves your confidence.</p></div>`;
   const running = runningPanel('research', 'Searching and checking quotes…');
   if (!p.research) return head + (running || '<div class="card empty">No evidence yet.</div>');
   const sel = p.assumptions.filter((a) => a.selected);
   if (!S.evTab || !sel.some((a) => a.id === S.evTab)) S.evTab = sel[0]?.id;
   const a = sel.find((x) => x.id === S.evTab);
-  if (!a) return head + '<div class="card empty">No assumption selected. Go back to Assumptions.</div>';
+  if (!a) return head + '<div class="card empty">No assumption picked. Go back to step 3.</div>';
   const st = p.research.stats;
   const c = p.ledger[a.id];
   const all = p.evidence.filter((e) => e.assumptionId === a.id);
@@ -612,57 +612,59 @@ function viewEvidence() {
   const shown = all.filter((e) => S.evFilter === 'all' || (S.evFilter === 'pending' ? !e.founderVerdict : e.founderVerdict === S.evFilter))
     .sort((x, y) => (x.stance === 'contradicts' ? -1 : 1) - (y.stance === 'contradicts' ? -1 : 1) || (x.strength === 'strong' ? -1 : 1) - (y.strength === 'strong' ? -1 : 1));
   const sk = p.skeptics?.[a.id];
+  const short = (s) => (s.length > 48 ? s.slice(0, 46).trim() + '…' : s);
   return head + running + `
-  <div class="row" style="margin-bottom:14px">
-    <span class="chip chip-quiet">${fmt(st.docsFetched)} docs read</span>
-    <span class="chip chip-quiet">${fmt(st.candidates)} quotes proposed</span>
-    <span class="chip chip-ok">${fmt(st.verified)} quotes verified</span>
-    <span class="chip ${st.discarded ? 'chip-bad' : 'chip-quiet'}" title="Quotes the model produced that do not exist in the source: removed automatically">${fmt(st.discarded)} fake quotes removed</span>
-    ${Object.entries(st.bySource).map(([k, v]) => `<span class="chip">${esc(k)}: ${v}</span>`).join('')}
-  </div>
-  <div class="tabs">${sel.map((x, i) => `<button class="tab ${x.id === a.id ? 'active' : ''}" data-action="ev-tab" data-aid="${x.id}">A${i + 1} · ${p.ledger[x.id].value}%</button>`).join('')}</div>
-  <section class="card">
-    <div class="ledger-head">
-      <div><div class="eyebrow">${esc(a.category)}</div><h2>${esc(a.statement)}</h2>
-        <p class="muted" style="margin-top:6px">Drop if: <b style="color:var(--ink)">${esc(a.killCriterion)}</b></p></div>
-      <div><div class="row" style="align-items:baseline"><span class="conf-num">${c.value}%</span><span class="muted">${c.supports} for · ${c.contradicts} against · ${c.strong} strong</span></div>
-        <div style="margin-top:14px">${confBar(a, c)}</div></div>
+  <p class="ev-summary">Read ${fmt(st.docsFetched)} documents · kept ${fmt(st.verified)} real quotes${st.discarded ? ` · removed ${fmt(st.discarded)} that didn't match their source` : ''}</p>
+  <div class="tabs">${sel.map((x, i) => `<button class="tab ${x.id === a.id ? 'active' : ''}" data-action="ev-tab" data-aid="${x.id}" title="${esc(x.statement)}">${i + 1}. ${esc(short(x.statement))} <span class="tab-pct">${p.ledger[x.id].value}%</span></button>`).join('')}</div>
+
+  <section class="ev-head">
+    <div>
+      <h2>${esc(a.statement)}</h2>
+      <p class="muted" style="margin-top:6px">Drop if: <span style="color:var(--ink-2)">${esc(a.killCriterion)}</span></p>
+    </div>
+    <div>
+      <div class="row" style="align-items:baseline;gap:8px"><span class="conf-num">${c.value}%</span><span class="muted" style="font-size:13px">your confidence now</span></div>
+      <div style="margin-top:14px">${confBar(a, c)}</div>
     </div>
   </section>
-  ${sk ? `<section class="skeptic section"><strong>🗣 The skeptic's case</strong><p style="margin-top:6px">${esc(sk.counterCase)}</p>
-    <p style="font-size:14px"><b>Source bias:</b> ${esc(sk.sourceBias)}</p><p style="font-size:14px"><b>Missing evidence:</b> ${esc(sk.missingEvidence)}</p>
-    <p style="font-size:14px;margin:0"><b>Ask in your next interview:</b> "${esc(sk.interviewQuestion)}"</p></section>` : ''}
+
+  ${sk ? `<section class="skeptic section"><strong>What could prove you wrong</strong>
+    <p style="margin-top:6px">${esc(sk.counterCase)}</p>
+    <div class="sk-grid">
+      <div><span>These sources may be skewed</span>${esc(sk.sourceBias)}</div>
+      <div><span>What we couldn't find</span>${esc(sk.missingEvidence)}</div>
+      <div><span>Ask in your next interview</span>“${esc(sk.interviewQuestion)}”</div>
+    </div></section>` : ''}
+
   <section class="section">
-    <div class="row" style="margin-bottom:10px">${['pending', 'accepted', 'rejected', 'all'].map((f) => `<button class="btn btn-sm ${S.evFilter === f ? '' : 'btn-ghost'}" data-action="ev-filter" data-f="${f}">${f} (${counts[f]})</button>`).join('')}
-      <span class="spacer"></span>${counts.pending ? `<span class="muted" style="font-size:13px">Counter-evidence is shown first.</span>` : ''}</div>
-    ${shown.length ? shown.map(evidenceCard).join('') : `<div class="card empty">${all.length ? 'Nothing in this filter.' : 'Nothing found publicly. Interviews are your next step.'}</div>`}
+    <div class="seg ev-filter">${[['pending', 'To review'], ['accepted', 'Counted'], ['rejected', 'Not counted'], ['all', 'All']].map(([f, l]) => `<button class="${S.evFilter === f ? 'on' : ''}" data-action="ev-filter" data-f="${f}">${l} <span class="muted">${counts[f]}</span></button>`).join('')}</div>
+    ${shown.length ? `<div class="ev-list">${shown.map(evidenceCard).join('')}</div>` : `<div class="card empty" style="margin-top:12px">${all.length ? 'Nothing here.' : 'Nothing found publicly. Interviews are your next step.'}</div>`}
   </section>
-  <div class="row section"><span class="spacer"></span><button class="btn btn-primary" data-action="goto-decision">Go to decision →</button></div>`;
+  <div class="action-bar"><span>${counts.pending ? `${counts.pending} left to review` : '<b style="color:#7ee2a8">All reviewed</b>'}</span>
+    <button class="btn btn-primary" data-action="goto-decision">Go to decision →</button></div>`;
 }
 
 function evidenceCard(e) {
-  const stanceChip = e.stance === 'supports' ? '<span class="chip chip-ok">supports</span>' : '<span class="chip chip-bad">contradicts</span>';
-  return `<article class="ev ${e.founderVerdict ?? ''}" data-eid="${e.id}">
-    <div class="ev-meta">${stanceChip}
-      <span class="chip ${e.strength === 'strong' ? 'chip-strong' : ''}" title="${e.strength === 'strong' ? 'Behaviour: what people did or paid' : 'Words: what people say or imagine'}">${e.strength}</span>
-      <span class="chip chip-quiet">${esc(pretty(e.signal))}</span>
-      ${e.relevance === 'proxy' ? '<span class="chip chip-quiet" title="Indirect evidence: same customer, behaviour or alternatives, not your exact claim. Counts 60%.">proxy</span>' : '<span class="chip chip-info" title="About exactly this customer and claim">direct</span>'}
-      ${e.foundBy === 'disconfirm' ? '<span class="chip chip-violet" title="Found by a search designed to disprove the assumption">found by skeptic search</span>' : ''}
-      ${e.originalStance ? `<span class="chip chip-warn">you re-read this as ${esc(e.stance)}</span>` : ''}
+  const forIt = e.stance === 'supports';
+  const v = e.founderVerdict;
+  return `<article class="ev2 ${v ?? ''}" data-eid="${e.id}">
+    <div class="ev2-top">
+      <span class="ev2-side ${forIt ? 'for' : 'against'}">${forIt ? 'For it' : 'Against it'}</span>
+      ${v === 'accepted' ? '<span class="ev2-state">✓ Counted</span>' : v === 'rejected' ? '<span class="ev2-state">Not counted</span>' : ''}
       <span class="spacer"></span>
-      ${e.source.url ? `<a href="${esc(e.source.url)}" target="_blank" rel="noopener">${esc(e.sourceType)} · ${esc(host(e.source.url))} ↗</a>` : `<span>${esc(e.source.title)}</span>`}
-      ${e.source.date ? `<span>${esc(e.source.date)}</span>` : ''}
-      <span title="Quote matched in source (${esc(e.verifyMethod)})">✓ in source</span>
+      ${e.source.url ? `<a href="${esc(e.source.url)}" target="_blank" rel="noopener">${esc(host(e.source.url))} ↗</a>` : `<span>${esc(e.source.title)}</span>`}
+      ${e.source.date ? `<span>${esc(e.source.date.slice(0, 4))}</span>` : ''}
     </div>
     <p class="ev-quote">${esc(e.quote)}</p>
-    <p class="muted" style="font-size:13px;margin:0">${esc(e.rationale)}</p>
-    <details class="ctx"><summary>Context: ${esc(e.source.title ?? '')}</summary><div>${esc(e.context)}</div></details>
-    <div class="ev-actions">
-      <button class="btn btn-sm btn-accept ${e.founderVerdict === 'accepted' ? 'on' : ''}" data-action="verdict" data-v="accepted">✓ Accept</button>
-      <button class="btn btn-sm btn-reject ${e.founderVerdict === 'rejected' ? 'on' : ''}" data-action="verdict" data-v="rejected">✕ Reject</button>
-      <button class="btn btn-sm btn-ghost" data-action="flip" title="You read this quote the other way">⇄ It actually ${e.stance === 'supports' ? 'contradicts' : 'supports'}</button>
-      ${e.founderVerdict ? '<button class="btn-link" data-action="verdict" data-v="" style="font-size:13px">undo</button>' : ''}
-      <input type="text" data-action="note" placeholder="Why? (optional, goes in the memo)" value="${esc(e.founderNote)}" />
+    <p class="ev2-why">${esc(e.rationale)}</p>
+    <div class="ev2-actions">
+      ${v ? `<button class="btn-link" data-action="verdict" data-v="">Undo</button>
+        <input type="text" data-action="note" placeholder="Add a note for your memo (optional)" value="${esc(e.founderNote)}" />`
+      : `<button class="btn btn-sm btn-count" data-action="verdict" data-v="accepted">Count it</button>
+        <button class="btn btn-sm btn-ghost" data-action="verdict" data-v="rejected">Don't count</button>
+        <button class="btn-link" data-action="flip">Actually ${forIt ? 'against' : 'for'} it?</button>`}
+      <span class="spacer"></span>
+      ${e.context ? `<details class="ev2-ctx"><summary>Context</summary><div>${esc(e.context)}</div></details>` : ''}
     </div>
   </article>`;
 }
@@ -673,14 +675,14 @@ function viewDecision() {
   const sel = p.assumptions.filter((a) => a.selected);
   const d = p.decision;
   const head = `<div class="page-head"><div class="eyebrow">Step 5</div><h1>Your call.</h1>
-    <p>Decide first. We then check it against your own kill rules.</p></div>`;
-  const ledger = `<section class="card"><h3>The ledger</h3><table class="ledger-table" style="margin-top:8px"><thead><tr><th>Assumption</th><th>Prior → now</th><th>For / against</th><th>Kill line</th><th></th></tr></thead><tbody>
-    ${sel.map((a) => { const c = p.ledger[a.id]; const dead = c.value < a.killThreshold; return `<tr><td>${esc(a.statement)}</td><td><b>${c.prior}% → ${c.value}%</b></td><td>${c.supports} / ${c.contradicts}</td><td>${a.killThreshold}%</td><td>${c.accepted === 0 ? '<span class="chip">no evidence</span>' : dead ? '<span class="chip chip-bad">below kill line</span>' : '<span class="chip chip-ok">alive</span>'}</td></tr>`; }).join('')}
+    <p>Decide first. We then check it against the rules you set.</p></div>`;
+  const ledger = `<section class="card"><h3>The ledger</h3><table class="ledger-table" style="margin-top:8px"><thead><tr><th>Assumption</th><th>Start → now</th><th>For / against</th><th>Disproved below</th><th></th></tr></thead><tbody>
+    ${sel.map((a) => { const c = p.ledger[a.id]; const dead = c.value < a.killThreshold; return `<tr><td>${esc(a.statement)}</td><td><b>${c.prior}% → ${c.value}%</b></td><td>${c.supports} / ${c.contradicts}</td><td>${a.killThreshold}%</td><td>${c.accepted === 0 ? '<span class="chip">no evidence</span>' : dead ? '<span class="chip chip-bad">below drop line</span>' : '<span class="chip chip-ok">alive</span>'}</td></tr>`; }).join('')}
   </tbody></table></section>`;
   const running = runningPanel('decision', 'Checking your call and writing the memo…');
   const form = `<section class="checkpoint"><span class="checkpoint-tag">◆ Human decision</span>
     <div class="choice" style="margin-top:8px">
-      ${[['go', 'GO', 'Build the next step'], ['pivot', 'PIVOT', 'Change a core assumption'], ['kill', 'KILL', 'Stop and move on']].map(([v, l, s]) => `<label><input type="radio" name="choice" value="${v}" ${d?.choice === v ? 'checked' : ''} /><strong>${l}</strong><span class="muted" style="font-size:13px">${s}</span></label>`).join('')}
+      ${[['go', 'GO', 'Build the next step'], ['pivot', 'PIVOT', 'Change a core assumption'], ['kill', 'STOP', 'Stop and move on']].map(([v, l, s]) => `<label><input type="radio" name="choice" value="${v}" ${d?.choice === v ? 'checked' : ''} /><strong>${l}</strong><span class="muted" style="font-size:13px">${s}</span></label>`).join('')}
     </div>
     <label class="field" style="margin-top:12px"><span class="field-label">Why? In your own words *</span>
       <textarea id="rationale" rows="5" placeholder="What convinced you? What are you still unsure about?">${esc(d?.rationale ?? '')}</textarea></label>
@@ -696,7 +698,7 @@ function viewDecision() {
     <p style="margin-top:10px;font-family:var(--serif);font-size:17px">"${esc(d.rationale)}"</p>
   </section>
   <section class="section"><h2>Consistency check</h2><p class="muted">Computed from your own rules.</p>
-    ${d.mismatches.length ? d.mismatches.map((x) => `<div class="mm mm-${x.severity}">${x.severity === 'high' ? '⚠️' : x.severity === 'warn' ? '△' : 'ℹ︎'} ${esc(x.text)}</div>`).join('') : '<div class="mm mm-info">✓ Your decision is consistent with your kill criteria and the evidence you accepted.</div>'}
+    ${d.mismatches.length ? d.mismatches.map((x) => `<div class="mm mm-${x.severity}">${x.severity === 'high' ? '⚠️' : x.severity === 'warn' ? '△' : 'ℹ︎'} ${esc(x.text)}</div>`).join('') : '<div class="mm mm-info">✓ Your decision is consistent with your drop rules and the evidence you counted.</div>'}
   </section>
   <section class="section grid-2">
     <div class="card md"><h3>Memo</h3><p style="margin-top:8px">${esc(m.summary)}</p>
@@ -861,7 +863,7 @@ main.addEventListener('click', async (ev) => {
     case 'decide': {
       const choice = main.querySelector('input[name=choice]:checked')?.value;
       const rationale = $('#rationale').value;
-      if (!choice) return toast('Pick GO, PIVOT or KILL.', true);
+      if (!choice) return toast('Pick GO, PIVOT or STOP.', true);
       S.editingDecision = false;
       runJob(`/api/projects/${id}/run/decision`, { choice, rationale });
       break;

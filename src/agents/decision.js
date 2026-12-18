@@ -93,7 +93,7 @@ export function toMarkdown(p) {
     if (p.differentiation.founderResponse) L.push(`Founder's response: ${p.differentiation.founderResponse}`, '');
   }
   L.push('## 3. Assumption ledger', '');
-  L.push('| Assumption | Prior | Now | For / Against | Kill line |', '|---|---|---|---|---|');
+  L.push('| Assumption | Prior | Now | For / Against | Disproved below |', '|---|---|---|---|---|');
   for (const a of p.assumptions.filter((x) => x.selected)) {
     const c = computeConfidence(a, p.evidence);
     L.push(`| ${a.statement} | ${c.prior}% | **${c.value}%** | ${c.supports} / ${c.contradicts} | ${a.killThreshold}% (${a.killCriterion || 'n/a'}) |`);

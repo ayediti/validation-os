@@ -84,7 +84,7 @@ test('confidence: weak opinions barely move the needle; repeats have diminishing
 test('mismatch: GO below own kill line is flagged high', () => {
   const p = { assumptions: [A], evidence: [ev('1', 'contradicts', 'strong', 'accepted'), ev('2', 'contradicts', 'strong', 'accepted')], precedents: null };
   const m = decisionMismatches(p, 'go');
-  assert.ok(m.some((x) => x.severity === 'high' && /below the kill line/.test(x.text)));
+  assert.ok(m.some((x) => x.severity === 'high' && /below the line you set yourself/.test(x.text)));
 });
 
 test('mismatch: unreviewed evidence and one-sided acceptance are flagged', () => {

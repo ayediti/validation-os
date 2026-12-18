@@ -68,10 +68,10 @@ export function decisionMismatches(project, choice) {
     const c = computeConfidence(a, ev);
     const killAt = a.killThreshold ?? 30;
     if (choice === 'go' && c.value < killAt) {
-      out.push({ severity: 'high', assumptionId: a.id, text: `You chose GO, but "${a.statement}" is at ${c.value}%, below the kill line you set yourself (${killAt}%). Your kill criterion was: "${a.killCriterion || 'not written'}".` });
+      out.push({ severity: 'high', assumptionId: a.id, text: `You chose GO, but "${a.statement}" is at ${c.value}%, below the line you set yourself (${killAt}%). Your "drop if" rule was: "${a.killCriterion || 'not written'}".` });
     }
     if (choice === 'kill' && c.value >= Math.max(killAt + 30, 65)) {
-      out.push({ severity: 'warn', assumptionId: a.id, text: `You chose KILL, but "${a.statement}" is well supported (${c.value}%). Make sure the reason for stopping is written down.` });
+      out.push({ severity: 'warn', assumptionId: a.id, text: `You chose STOP, but "${a.statement}" is well supported (${c.value}%). Make sure the reason for stopping is written down.` });
     }
     if (c.accepted === 0) {
       out.push({ severity: 'warn', assumptionId: a.id, text: `"${a.statement}" has no accepted evidence: its ${c.value}% is only your prior.` });
@@ -92,7 +92,7 @@ export function decisionMismatches(project, choice) {
   }
   const d = project.precedents;
   if (choice === 'go' && d?.verdict === 'already_solved' && !project.differentiation?.statement) {
-    out.push({ severity: 'high', text: 'The Precedent Scout found this is already solved in your market, and no differentiation was written.' });
+    out.push({ severity: 'high', text: 'Step 2 found this is already solved in your market, and you have not written how you will win.' });
   }
   return out;
 }
