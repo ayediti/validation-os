@@ -118,6 +118,7 @@ npm run test:e2e  # full pipeline against the REAL public sources, with a mock L
 | Any Ollama model (e.g. Qwen 2.5) | Local | Optional, fully offline LLM | Open-weight, local |
 | Wikipedia, Wikidata, Apple iTunes Search, HN Algolia, Stack Exchange APIs | Public | Data sources (no AI) | Free, keyless |
 | Reddit API, Tavily | Optional | Extra evidence sources | Free tiers |
+| Claude Opus 5.5 | Anthropic | Code refining during development (not part of the agent's runtime) | Pro account |
 
 **Measured usage per full run** (real runs, 3–4 assumptions tested): **~35–45 LLM calls, ~50–70k tokens, about 4–5 minutes**, mostly spent on evidence extraction and on waiting out free-tier per-minute limits. Groq's free tier gives each model about 8k tokens/minute and about 100 requests/day, so one key supports a few full runs a day; a free Gemini key as fallback raises that. Every project shows its exact numbers in the header. Identical re-runs come from the cache at 0 tokens.
 
