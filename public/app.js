@@ -50,7 +50,7 @@ const fail = (e) => toast(e.message ?? String(e), true);
 const STEPS = [
   { key: 'idea', label: 'Idea', sub: 'In plain words' },
   { key: 'precedents', label: 'Been done?', sub: 'Where, and why not here', human: 'You: defend your edge' },
-  { key: 'assumptions', label: 'What must be true', sub: 'Pick the risky ones', human: 'You: set drop rules' },
+  { key: 'assumptions', label: 'What must be true', sub: 'Pick the risky assumptions', human: 'You: set drop rules' },
   { key: 'evidence', label: 'Evidence', sub: 'Quotes, checked', human: 'You: judge each one' },
   { key: 'decision', label: 'Decision', sub: 'Your call', human: 'You decide' },
 ];
