@@ -506,12 +506,12 @@ function viewAssumptions() {
   const sorted = list.map((a, i) => [a, i]).sort((x, y) => (y[0].impact * y[0].uncertainty) - (x[0].impact * x[0].uncertainty) || x[1] - y[1]);
   const ivs = S.project.interviews ?? [];
   return head + running + runningPanel('research', 'Searching and checking quotes…') + `
-  <section class="a-list">${sorted.map(([a]) => assumptionRow(a)).join('')}</section>
-  <div class="row" style="margin-top:10px;gap:16px">
-    <button class="btn-link" data-action="add-assumption">+ Add my own</button>
-    <button class="btn-link" data-action="run-assumptions" style="color:var(--ink-3)">↻ Regenerate list</button>
-  </div>
-  <details class="more section"><summary>Interview notes <span class="muted">· optional${ivs.length ? ` · ${ivs.length} added` : ''}</span></summary>
+  <section class="a-list">
+    <div class="a-head"><span>Assumption</span><span>Risk</span></div>
+    ${sorted.map(([a]) => assumptionRow(a)).join('')}
+    <div class="a-foot"><button class="btn-link" data-action="add-assumption">+ Add your own</button><span class="spacer"></span><button class="btn-link" data-action="run-assumptions">↻ Regenerate</button></div>
+  </section>
+  <details class="plain section"><summary>Interview notes <span class="muted">· optional${ivs.length ? ` · ${ivs.length} added` : ''}</span></summary>
     ${ivs.map((iv) => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line-2)"><b>${esc(iv.title)}</b><span class="spacer"></span><button class="btn-link" data-action="del-interview" data-iv="${esc(iv.id)}" style="color:var(--ink-3)">remove</button></div>`).join('')}
     <div class="grid-2" style="grid-template-columns:1fr 3fr;margin-top:10px"><input type="text" id="ivTitle" placeholder="Who (e.g. Marie, café owner)" />
       <textarea id="ivText" rows="3" placeholder="Paste your notes: Q: … A: …"></textarea></div>
@@ -525,33 +525,32 @@ function assumptionBar() {
   const sel = draft().filter((a) => a.selected);
   const missing = sel.filter(needsKill).length;
   const status = !sel.length ? 'Tick at least one assumption'
-    : missing ? `${sel.length} picked · <b style="color:var(--amber)">${missing} need${missing === 1 ? 's' : ''} a "drop it if"</b>`
-    : `${sel.length} picked · <b style="color:var(--green)">ready</b>`;
+    : missing ? `${sel.length} picked · <b style="color:#ffcf70">${missing} need${missing === 1 ? 's' : ''} a "drop it if"</b>`
+    : `${sel.length} picked · <b style="color:#7ee2a8">ready</b>`;
   return `<span>${status}</span><span class="spacer"></span>
     ${p.research ? '<button class="btn btn-ghost" data-action="goto-evidence">See current evidence</button>' : ''}
     <button class="btn btn-primary" data-action="run-research">${p.research ? 'Collect again' : 'Collect evidence'} →</button>`;
 }
 
 function assumptionRow(a) {
-  const [risk, riskCls] = riskOf(a);
+  const [risk] = riskOf(a);
+  const lvl = risk.split(' ')[0].toLowerCase();
   return `<div class="a-item ${a.selected ? 'selected' : ''} ${needsKill(a) ? 'needs' : ''}" data-aid="${esc(a.id)}">
-    <div class="a-main">
-      <input type="checkbox" data-field="selected" ${a.selected ? 'checked' : ''} aria-label="Test this" />
+    <input type="checkbox" data-field="selected" ${a.selected ? 'checked' : ''} aria-label="Test this" />
+    <div class="a-body">
       <textarea class="a-stmt" data-field="statement" rows="1">${esc(a.statement)}</textarea>
-    </div>
-    <div class="a-side"><span class="chip ${riskCls}" title="Impact ${a.impact}/5 × uncertainty ${a.uncertainty}/5">${risk}</span>
-      <button class="btn-link a-del" data-action="del-assumption" title="Remove">✕</button></div>
-    ${a.selected ? `<div class="a-kill">
-      <label class="field"><span class="field-label">Drop it if…</span>
-        <input type="text" data-field="killCriterion" value="${esc(a.killCriterion)}" placeholder="${esc(a.suggestedKillCriterion || 'e.g. fewer than 3 of 10 people say they pay for this today')}" /></label>
-      <details class="adv"><summary>Fine-tune</summary><div class="a-grid">
-        <label class="field"><span class="field-label">How sure are you now: <span data-out="prior">${a.prior}</span>%</span><input type="range" min="5" max="95" step="5" data-field="prior" value="${a.prior}" /></label>
-        <label class="field"><span class="field-label">Drop below: <span data-out="killThreshold">${a.killThreshold}</span>%</span><input type="range" min="5" max="90" step="5" data-field="killThreshold" value="${a.killThreshold}" /></label>
-        <label class="field"><span class="field-label">Impact / uncertainty</span><span class="row" style="gap:6px">
+      ${a.selected ? `<div class="a-kill"><span class="a-kill-l">Drop if</span>
+        <input type="text" class="a-kill-in" data-field="killCriterion" value="${esc(a.killCriterion)}" placeholder="${esc(a.suggestedKillCriterion || 'e.g. fewer than 3 of 10 people pay for this today')}" />
+      <details class="adv"><summary>Adjust</summary><div class="a-grid">
+        <label class="field"><span class="field-label">How sure are you now · <span data-out="prior">${a.prior}</span>%</span><input type="range" min="5" max="95" step="5" data-field="prior" value="${a.prior}" /></label>
+        <label class="field"><span class="field-label">Drop below · <span data-out="killThreshold">${a.killThreshold}</span>%</span><input type="range" min="5" max="90" step="5" data-field="killThreshold" value="${a.killThreshold}" /></label>
+        <label class="field"><span class="field-label">Impact · uncertainty</span><span class="row" style="gap:6px">
           <select data-field="impact">${[1, 2, 3, 4, 5].map((n) => `<option ${n === a.impact ? 'selected' : ''}>${n}</option>`).join('')}</select>
           <select data-field="uncertainty">${[1, 2, 3, 4, 5].map((n) => `<option ${n === a.uncertainty ? 'selected' : ''}>${n}</option>`).join('')}</select></span></label>
-      </div></details>
-    </div>` : ''}
+      </div></details></div>` : ''}
+    </div>
+    <div class="a-meta"><span class="risk risk-${lvl}" title="Impact ${a.impact}/5 × uncertainty ${a.uncertainty}/5">${risk.replace(' risk', '')}</span>
+      <button class="a-del" data-action="del-assumption" title="Remove" aria-label="Remove">✕</button></div>
   </div>`;
 }
 
