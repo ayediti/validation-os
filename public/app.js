@@ -490,6 +490,9 @@ async function saveAssumptions() {
   }
 }
 
+// Risk = impact × uncertainty. The founder sets it with one simple choice.
+const RISK_LEVELS = { high: [5, 4], medium: [3, 3], low: [2, 2] };
+const riskLevel = (a) => { const r = (a.impact ?? 3) * (a.uncertainty ?? 3); return r >= 16 ? 'high' : r >= 9 ? 'medium' : 'low'; };
 const needsKill = (a) => a.selected && (a.killCriterion ?? '').trim().length < 8;
 
 function viewAssumptions() {
@@ -537,7 +540,9 @@ function assumptionRow(a) {
       <textarea class="a-stmt" data-field="statement" rows="1">${esc(a.statement)}</textarea>
       ${a.selected ? `<div class="a-kill"><span class="a-kill-l">Drop if</span>
         <input type="text" class="a-kill-in" data-field="killCriterion" value="${esc(a.killCriterion)}" placeholder="${esc(a.suggestedKillCriterion || 'e.g. fewer than 3 of 10 people pay for this today')}" />
-      </div>` : ''}
+      <details class="adv" ${S.openAdjust === a.id ? 'open' : ''}><summary>Adjust</summary>
+        <div class="seg-row"><span class="a-kill-l">Risk</span><div class="seg">${['high', 'medium', 'low'].map((l) => `<button class="${riskLevel(a) === l ? 'on' : ''}" data-action="set-risk" data-level="${l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join('')}</div></div>
+      </details></div>` : ''}
     </div>
     <div class="a-meta"><button class="a-del" data-action="del-assumption" title="Remove" aria-label="Remove">✕</button></div>
   </div>`;
@@ -780,6 +785,14 @@ main.addEventListener('click', async (ev) => {
       break;
     }
     case 'goto-evidence': go('evidence'); break;
+    case 'set-risk': {
+      const a = draft().find((x) => x.id === aRow.dataset.aid);
+      [a.impact, a.uncertainty] = RISK_LEVELS[t.dataset.level];
+      S.openAdjust = a.id;
+      render();
+      scheduleSave();
+      break;
+    }
     case 'add-interview': {
       const text = $('#ivText').value.trim();
       if (text.length < 50) return toast('Paste at least a few lines of the interview.', true);
